@@ -94,15 +94,16 @@
     return el;
   }));
 
-  /* LOW KOST: cara A */
-  $('[data-lista="_lowkost"]').append(...destacados("_lowkost").map((r, i) => {
-    const li = html(`<li class="pista"><button type="button">
-      <span class="pista__n">A${i + 1} · ${mmss(r.duracion)}</span>
-      ${medio(r, "pista__img")}
-      <span class="pista__titulo">${r.titulo}<small>${r.detalle} · ${fechaCorta(r.fecha)}</small></span>
-      <span class="pista__vistas">${miles(r.vistas)}<small>vistas</small></span>
+  /* punto8: pantallas */
+  $('[data-lista="punto8_data"]').append(...destacados("punto8_data").map((r, i) => {
+    const li = html(`<li class="pantalla${r.principal ? " pantalla--mejor" : ""}"><button type="button">
+      <span class="pantalla__cab"><span>P—${String(i + 1).padStart(2, "0")}</span><span>${mmss(r.duracion)}</span></span>
+      ${medio(r, "pantalla__img")}
+      ${r.principal ? '<span class="pantalla__sello">el más visto</span>' : ""}
+      <span class="pantalla__titulo">${r.titulo}</span>
+      <span class="pantalla__vistas">${miles(r.vistas)}<small>vistas · ${r.detalle.toLowerCase()}</small></span>
     </button></li>`);
-    li.firstElementChild.setAttribute("aria-label", `Ver «${r.titulo}», ${r.detalle}, LOW KOST, ${miles(r.vistas)} vistas`);
+    li.firstElementChild.setAttribute("aria-label", `Ver «${r.titulo}», punto8, ${miles(r.vistas)} vistas`);
     li.firstElementChild.addEventListener("click", () => abrirVisor(r));
     return li;
   }));
@@ -131,7 +132,7 @@
   }));
 
   /* reproducción: al pasar el ratón (escritorio) o al entrar en pantalla (móvil) */
-  const miniaturas = $$(".contacto-foto, .pista button, .lamina");
+  const miniaturas = $$(".contacto-foto, .pantalla button, .lamina");
   if (!quieto) {
     if (conHover) {
       miniaturas.forEach((m) => {

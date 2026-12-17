@@ -21,24 +21,23 @@ def fecha(codigo):  # fecha de publicación a partir del código del reel
 
 CUENTAS = {
     "hermetikproject": {"nombre": "Hermetik", "tipo": "Marca de ropa"},
-    "_lowkost": {"nombre": "LOW KOST", "tipo": "Grupo de música"},
+    "punto8_data": {"nombre": "punto8", "tipo": "Canal propio de informática e IA"},
     "xtra2upv": {"nombre": "Xtra2 UPV", "tipo": "Equipo de aeronáutica de la UPV"},
 }
 
 # Qué reels de cada cuenta son míos (los demás no cuentan en los resultados)
-NO_MIOS = {  # LOW KOST: piezas horizontales de los videoclips
-    "DeH4oXQCRhu", "DePjCh6CB20", "Df70NkXMfiE", "DfFtqyrs_eU",
-}
 XTRA2_MIOS = {"DYQB9OQNEZ_"}  # tráiler de LINCE (los unboxings son stories)
 
 # Escaparate: (cuenta, código, título, forma v/h). El archivo es assets/video/<cuenta sin _>_<código>.mp4
 DESTACADOS = json.loads((RAIZ / "tools/destacados.json").read_text())
 
 
-def mio(cuenta, codigo):
+def mio(cuenta, codigo):  # solo cuentan las cuentas de CUENTAS (LOW KOST quedó fuera el 2026-12-17)
+    if cuenta not in CUENTAS:
+        return False
     if cuenta == "xtra2upv":
         return codigo in XTRA2_MIOS
-    return codigo not in NO_MIOS
+    return True
 
 
 filas = list(csv.DictReader(open(RAIZ / "tools/reels.tsv"), delimiter="\t"))

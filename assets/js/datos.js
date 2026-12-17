@@ -6,9 +6,9 @@ window.DATOS = {
    "nombre": "Hermetik",
    "tipo": "Marca de ropa"
   },
-  "_lowkost": {
-   "nombre": "LOW KOST",
-   "tipo": "Grupo de música"
+  "punto8_data": {
+   "nombre": "punto8",
+   "tipo": "Canal propio de informática e IA"
   },
   "xtra2upv": {
    "nombre": "Xtra2 UPV",
@@ -106,52 +106,53 @@ window.DATOS = {
    "poster": "assets/poster/hermetikproject_DEk1hlENAfB.jpg"
   },
   {
-   "cuenta": "_lowkost",
-   "codigo": "DfknzmIMkfb",
-   "titulo": "Jugà fosca",
-   "detalle": "Estreno del single",
+   "cuenta": "punto8_data",
+   "codigo": "Dfb3IGjxE2m",
+   "titulo": "El prompt para que la IA sea tu profe",
+   "detalle": "Píldora de estudio",
    "forma": "v",
-   "vistas": 74800,
-   "fecha": "2026-11-10",
-   "duracion": 28.0,
-   "video": "assets/video/lowkost_DfknzmIMkfb.mp4",
-   "poster": "assets/poster/lowkost_DfknzmIMkfb.jpg"
+   "principal": true,
+   "vistas": 78200,
+   "fecha": "2026-11-07",
+   "duracion": 27.0,
+   "video": "assets/video/punto8_data_Dfb3IGjxE2m.mp4",
+   "poster": "assets/poster/punto8_data_Dfb3IGjxE2m.jpg"
   },
   {
-   "cuenta": "_lowkost",
-   "codigo": "DgGMijsCP0i",
-   "titulo": "L’últim carrer",
-   "detalle": "Estreno del single",
+   "cuenta": "punto8_data",
+   "codigo": "DfXYvnLNY-y",
+   "titulo": "El número que obliga a reiniciar aviones",
+   "detalle": "Curiosidad de informática",
    "forma": "v",
-   "vistas": 66900,
-   "fecha": "2026-11-23",
-   "duracion": 21.8,
-   "video": "assets/video/lowkost_DgGMijsCP0i.mp4",
-   "poster": "assets/poster/lowkost_DgGMijsCP0i.jpg"
+   "vistas": 2233,
+   "fecha": "2026-11-05",
+   "duracion": 31.7,
+   "video": "assets/video/punto8_data_DfXYvnLNY-y.mp4",
+   "poster": "assets/poster/punto8_data_DfXYvnLNY-y.jpg"
   },
   {
-   "cuenta": "_lowkost",
-   "codigo": "DeZ3Pd7CV6y",
-   "titulo": "Castanyà",
-   "detalle": "Con Arre AK, ya en plataformas",
+   "cuenta": "punto8_data",
+   "codigo": "DfZb8xIN2tj",
+   "titulo": "Tu ordenador no sabe sumar",
+   "detalle": "Curiosidad de informática",
    "forma": "v",
-   "vistas": 27600,
-   "fecha": "2026-10-12",
-   "duracion": 14.4,
-   "video": "assets/video/lowkost_DeZ3Pd7CV6y.mp4",
-   "poster": "assets/poster/lowkost_DeZ3Pd7CV6y.jpg"
+   "vistas": 2273,
+   "fecha": "2026-11-06",
+   "duracion": 30.8,
+   "video": "assets/video/punto8_data_DfZb8xIN2tj.mp4",
+   "poster": "assets/poster/punto8_data_DfZb8xIN2tj.jpg"
   },
   {
-   "cuenta": "_lowkost",
-   "codigo": "Df5Rdv_MU73",
-   "titulo": "L’últim carrer",
-   "detalle": "Cuenta atrás",
+   "cuenta": "punto8_data",
+   "codigo": "Df4E8pXNNYu",
+   "titulo": "Pregúntate antes de leer",
+   "detalle": "Píldora de estudio",
    "forma": "v",
-   "vistas": 19300,
+   "vistas": 2880,
    "fecha": "2026-11-18",
-   "duracion": 10.0,
-   "video": "assets/video/lowkost_Df5Rdv_MU73.mp4",
-   "poster": "assets/poster/lowkost_Df5Rdv_MU73.jpg"
+   "duracion": 22.4,
+   "video": "assets/video/punto8_data_Df4E8pXNNYu.mp4",
+   "poster": "assets/poster/punto8_data_Df4E8pXNNYu.jpg"
   },
   {
    "cuenta": "xtra2upv",
@@ -337,124 +338,148 @@ window.DATOS = {
    "fecha": "2026-05-12"
   },
   {
-   "cuenta": "_lowkost",
-   "codigo": "Df5Rdv_MU73",
-   "vistas": 19300,
-   "fecha": "2026-11-18"
+   "cuenta": "punto8_data",
+   "codigo": "DgPghxStMbG",
+   "vistas": 724,
+   "fecha": "2026-11-27"
   },
   {
-   "cuenta": "_lowkost",
-   "codigo": "DfknzmIMkfb",
-   "vistas": 74800,
-   "fecha": "2026-11-10"
+   "cuenta": "punto8_data",
+   "codigo": "DgMwnWZxOGM",
+   "vistas": 1372,
+   "fecha": "2026-11-26"
   },
   {
-   "cuenta": "_lowkost",
-   "codigo": "Dg-1rMdCSx6",
-   "vistas": 12000,
-   "fecha": "2026-12-15"
+   "cuenta": "punto8_data",
+   "codigo": "DgKP03Dt9Nf",
+   "vistas": 1393,
+   "fecha": "2026-11-25"
   },
   {
-   "cuenta": "_lowkost",
-   "codigo": "DgGMijsCP0i",
-   "vistas": 66900,
+   "cuenta": "punto8_data",
+   "codigo": "DgFhWnStKM-",
+   "vistas": 1380,
    "fecha": "2026-11-23"
   },
   {
-   "cuenta": "_lowkost",
-   "codigo": "Df9sK83MiFy",
-   "vistas": 7266,
+   "cuenta": "punto8_data",
+   "codigo": "DgE4LTnttOl",
+   "vistas": 1783,
+   "fecha": "2026-11-23"
+  },
+  {
+   "cuenta": "punto8_data",
+   "codigo": "DgCfPLotJqr",
+   "vistas": 1475,
+   "fecha": "2026-11-22"
+  },
+  {
+   "cuenta": "punto8_data",
+   "codigo": "DgAwMIDRoDU",
+   "vistas": 1346,
+   "fecha": "2026-11-21"
+  },
+  {
+   "cuenta": "punto8_data",
+   "codigo": "DgAIsSlRERx",
+   "vistas": 304,
+   "fecha": "2026-11-21"
+  },
+  {
+   "cuenta": "punto8_data",
+   "codigo": "Df9aWjkR3Fd",
+   "vistas": 582,
    "fecha": "2026-11-20"
   },
   {
-   "cuenta": "_lowkost",
-   "codigo": "DfxgS-6sPTP",
-   "vistas": 8619,
-   "fecha": "2026-11-15"
+   "cuenta": "punto8_data",
+   "codigo": "Df6qChDNfYU",
+   "vistas": 241,
+   "fecha": "2026-11-19"
   },
   {
-   "cuenta": "_lowkost",
-   "codigo": "Dfpe1b7iCot",
-   "vistas": 10300,
-   "fecha": "2026-11-12"
+   "cuenta": "punto8_data",
+   "codigo": "Df4E8pXNNYu",
+   "vistas": 2880,
+   "fecha": "2026-11-18"
   },
   {
-   "cuenta": "_lowkost",
-   "codigo": "DfiPxygMAr_",
-   "vistas": 9747,
+   "cuenta": "punto8_data",
+   "codigo": "Df1mjV1x_hI",
+   "vistas": 2505,
+   "fecha": "2026-11-17"
+  },
+  {
+   "cuenta": "punto8_data",
+   "codigo": "DfzIuQXxbpk",
+   "vistas": 1432,
+   "fecha": "2026-11-16"
+  },
+  {
+   "cuenta": "punto8_data",
+   "codigo": "DfrbMGCR439",
+   "vistas": 1500,
+   "fecha": "2026-11-13"
+  },
+  {
+   "cuenta": "punto8_data",
+   "codigo": "DfnUUjHx5DC",
+   "vistas": 1420,
+   "fecha": "2026-11-11"
+  },
+  {
+   "cuenta": "punto8_data",
+   "codigo": "Dfl1ZB8topq",
+   "vistas": 1966,
+   "fecha": "2026-11-11"
+  },
+  {
+   "cuenta": "punto8_data",
+   "codigo": "DfkfM2xRadu",
+   "vistas": 1362,
+   "fecha": "2026-11-10"
+  },
+  {
+   "cuenta": "punto8_data",
+   "codigo": "DfjYNcPtl7h",
+   "vistas": 1972,
+   "fecha": "2026-11-10"
+  },
+  {
+   "cuenta": "punto8_data",
+   "codigo": "DfhT-1aNno8",
+   "vistas": 1961,
    "fecha": "2026-11-09"
   },
   {
-   "cuenta": "_lowkost",
-   "codigo": "DfQJ2CXxLqr",
-   "vistas": 17300,
-   "fecha": "2026-11-02"
+   "cuenta": "punto8_data",
+   "codigo": "DffkcMgxj_t",
+   "vistas": 1977,
+   "fecha": "2026-11-08"
   },
   {
-   "cuenta": "_lowkost",
-   "codigo": "DfDOnqBiMgV",
-   "vistas": 10600,
-   "fecha": "2026-10-28"
+   "cuenta": "punto8_data",
+   "codigo": "Dfeni3otsLy",
+   "vistas": 1803,
+   "fecha": "2026-11-08"
   },
   {
-   "cuenta": "_lowkost",
-   "codigo": "De-DckjMkeB",
-   "vistas": 11700,
-   "fecha": "2026-10-26"
+   "cuenta": "punto8_data",
+   "codigo": "Dfb3IGjxE2m",
+   "vistas": 78200,
+   "fecha": "2026-11-07"
   },
   {
-   "cuenta": "_lowkost",
-   "codigo": "De4uiINMZ4M",
-   "vistas": 10500,
-   "fecha": "2026-10-24"
+   "cuenta": "punto8_data",
+   "codigo": "DfZb8xIN2tj",
+   "vistas": 2273,
+   "fecha": "2026-11-06"
   },
   {
-   "cuenta": "_lowkost",
-   "codigo": "DeznvvpCwLR",
-   "vistas": 9655,
-   "fecha": "2026-10-22"
-  },
-  {
-   "cuenta": "_lowkost",
-   "codigo": "DejaG3RRXTa",
-   "vistas": 4283,
-   "fecha": "2026-10-16"
-  },
-  {
-   "cuenta": "_lowkost",
-   "codigo": "DeZ3Pd7CV6y",
-   "vistas": 27600,
-   "fecha": "2026-10-12"
-  },
-  {
-   "cuenta": "_lowkost",
-   "codigo": "Dd9VqTPCR2t",
-   "vistas": 17900,
-   "fecha": "2026-10-01"
-  },
-  {
-   "cuenta": "_lowkost",
-   "codigo": "Dd1EzHAq94U",
-   "vistas": 10800,
-   "fecha": "2026-09-28"
-  },
-  {
-   "cuenta": "_lowkost",
-   "codigo": "DdtZaeKi-KQ",
-   "vistas": 12200,
-   "fecha": "2026-09-25"
-  },
-  {
-   "cuenta": "_lowkost",
-   "codigo": "DdozXXdKAWz",
-   "vistas": 7522,
-   "fecha": "2026-09-23"
-  },
-  {
-   "cuenta": "_lowkost",
-   "codigo": "DcyRchOM_u6",
-   "vistas": 14500,
-   "fecha": "2026-09-02"
+   "cuenta": "punto8_data",
+   "codigo": "DfXYvnLNY-y",
+   "vistas": 2233,
+   "fecha": "2026-11-05"
   }
  ]
 };

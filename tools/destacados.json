@@ -49,31 +49,32 @@
   "forma": "v"
  },
  {
-  "cuenta": "_lowkost",
-  "codigo": "DfknzmIMkfb",
-  "titulo": "Jugà fosca",
-  "detalle": "Estreno del single",
+  "cuenta": "punto8_data",
+  "codigo": "Dfb3IGjxE2m",
+  "titulo": "El prompt para que la IA sea tu profe",
+  "detalle": "Píldora de estudio",
+  "forma": "v",
+  "principal": true
+ },
+ {
+  "cuenta": "punto8_data",
+  "codigo": "DfXYvnLNY-y",
+  "titulo": "El número que obliga a reiniciar aviones",
+  "detalle": "Curiosidad de informática",
   "forma": "v"
  },
  {
-  "cuenta": "_lowkost",
-  "codigo": "DgGMijsCP0i",
-  "titulo": "L’últim carrer",
-  "detalle": "Estreno del single",
+  "cuenta": "punto8_data",
+  "codigo": "DfZb8xIN2tj",
+  "titulo": "Tu ordenador no sabe sumar",
+  "detalle": "Curiosidad de informática",
   "forma": "v"
  },
  {
-  "cuenta": "_lowkost",
-  "codigo": "DeZ3Pd7CV6y",
-  "titulo": "Castanyà",
-  "detalle": "Con Arre AK, ya en plataformas",
-  "forma": "v"
- },
- {
-  "cuenta": "_lowkost",
-  "codigo": "Df5Rdv_MU73",
-  "titulo": "L’últim carrer",
-  "detalle": "Cuenta atrás",
+  "cuenta": "punto8_data",
+  "codigo": "Df4E8pXNNYu",
+  "titulo": "Pregúntate antes de leer",
+  "detalle": "Píldora de estudio",
   "forma": "v"
  },
  {
