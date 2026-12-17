@@ -63,25 +63,25 @@ window.DATOS = {
   },
   {
    "cuenta": "hermetikproject",
-   "codigo": "DGd9udgtKjJ",
-   "titulo": "El outfit completo",
+   "codigo": "DFx3oraN1o_",
+   "titulo": "La puerta amarilla",
    "forma": "v",
-   "vistas": 62800,
-   "fecha": "2025-02-24",
-   "duracion": 6.4,
-   "video": "assets/video/hermetikproject_DGd9udgtKjJ.mp4",
-   "poster": "assets/poster/hermetikproject_DGd9udgtKjJ.jpg"
+   "vistas": 39200,
+   "fecha": "2025-02-07",
+   "duracion": 12.6,
+   "video": "assets/video/hermetikproject_DFx3oraN1o_.mp4",
+   "poster": "assets/poster/hermetikproject_DFx3oraN1o_.jpg"
   },
   {
    "cuenta": "hermetikproject",
-   "codigo": "DEaNsS5tns6",
-   "titulo": "Avenida, con el logo integrado",
+   "codigo": "DFa9qCoN0rc",
+   "titulo": "Las prendas, de cerca",
    "forma": "v",
-   "vistas": 1246,
-   "fecha": "2025-01-04",
-   "duracion": 6.0,
-   "video": "assets/video/hermetikproject_DEaNsS5tns6.mp4",
-   "poster": "assets/poster/hermetikproject_DEaNsS5tns6.jpg"
+   "vistas": 40200,
+   "fecha": "2025-01-29",
+   "duracion": 10.8,
+   "video": "assets/video/hermetikproject_DFa9qCoN0rc.mp4",
+   "poster": "assets/poster/hermetikproject_DFa9qCoN0rc.jpg"
   },
   {
    "cuenta": "hermetikproject",
