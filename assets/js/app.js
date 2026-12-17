@@ -260,10 +260,10 @@
 
   document.fonts.ready.then(() => {
     /* la portada entra como un plano: sol, título, bloque y reel */
-    const poetico = new SplitText(".portada__poetico", { type: "chars", mask: "chars" });
+    const poetico = new SplitText(".portada__poetico", { type: "words", mask: "words" });
     gsap.timeline({ defaults: { ease: "expo.out" } })
       .from(".sol", { scale: 0.6, opacity: 0, duration: 2.2, ease: "power2.out" }, 0)
-      .from(poetico.chars, { yPercent: 110, duration: 1.2, stagger: 0.028 }, 0.15)
+      .from(poetico.words, { yPercent: 110, duration: 1.3, stagger: 0.09 }, 0.15)
       .from(".portada__bloque span", { yPercent: 100, clipPath: "inset(0 0 100% 0)", duration: 1.3, stagger: 0.12 }, 0.35)
       .from(".portada__reel", { y: 60, opacity: 0, duration: 1.4 }, 0.55)
       .from(".portada__entrada, .portada__codigo, .portada .nota", { opacity: 0, duration: 1, stagger: 0.06 }, 0.9);

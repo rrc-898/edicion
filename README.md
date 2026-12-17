@@ -10,7 +10,7 @@ Portfolio de edición de reels. HTML, CSS y JS sin paso de compilación.
 - `assets/js/datos.js`: **generado** por `tools/datos.py` a partir de `tools/reels.tsv` (vistas de cada reel, leídas de Instagram) y de `tools/destacados.json` (los reels del escaparate).
 - `assets/video`, `assets/poster`: reels recodificados para web (H.264, 720 de ancho en vertical, 1280×720 el tráiler).
 - `assets/vendor`: GSAP 3.15 (con ScrollTrigger y SplitText) y Lenis 1.3, copiados de npm.
-- `assets/fonts`: Leckerli One (Gesine Todt), Anton, Apfel Grotezk y Necto Mono (Collletttivo); todas OFL. Licencias en `assets/fonts/licencias/`.
+- `assets/fonts`: Runiga (Brandsemut; licencia en `assets/fonts/licencias/Runiga-LEEME.txt`, gratis solo para uso personal), Anton, Apfel Grotezk y Necto Mono (Collletttivo, OFL). Licencias en `assets/fonts/licencias/`.
 
 ## Actualizar las vistas o añadir un reel
 
