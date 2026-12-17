@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RRC, edición de reels en València</title>
+<meta name="description" content="Edito reels para marcas, artistas y equipos: 1,47 millones de vistas en 81 reels de Hermetik, LOW KOST y Xtra2 UPV. Packs desde 55 € al mes, entrega en 72 h.">
+<meta property="og:title" content="RRC, reels que se ven hasta el final">
+<meta property="og:description" content="Edición de reels en València. Trabajos, resultados y tarifas 2027.">
+<meta property="og:image" content="assets/poster/hermetikproject_DExfzjetgu6.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/estilo.css">
+</head>
+<body>
+
+<a class="saltar" href="#reels">Saltar al trabajo</a>
+
+<!-- Barra fija: la página como una línea de tiempo -->
+<header class="hud" aria-label="Navegación">
+  <a class="hud__marca" href="#inicio">rrc.<sup>™</sup></a>
+  <nav class="hud__nav">
+    <a href="#reels">Trabajo</a>
+    <a href="#resultados">Resultados</a>
+    <a href="#metodo">Cómo trabajo</a>
+    <a href="#tarifas">Tarifas</a>
+  </nav>
+  <span class="hud__tc" aria-hidden="true"><span id="tc">00:00:00:00</span></span>
+  <a class="hud__cta boton boton--rojo" href="#contacto">Pedir presupuesto</a>
+  <span class="hud__barra" aria-hidden="true"><span id="playhead"></span></span>
+</header>
+
+<main>
+
+<!-- ============ PORTADA ============ -->
+<section class="portada" id="inicio">
+  <div class="portada__meta">
+    <p class="portada__intro">Edición de reels para marcas, artistas y equipos.</p>
+    <p class="portada__lugar"><span class="punto" aria-hidden="true"></span>València<br>Tarifas 2027</p>
+    <ul class="portada__clientes" aria-label="Cuentas para las que edito">
+      <li><a href="https://www.instagram.com/hermetikproject/" target="_blank" rel="noopener">Hermetik</a></li>
+      <li><a href="https://www.instagram.com/_lowkost/" target="_blank" rel="noopener">LOW KOST</a></li>
+      <li><a href="https://www.instagram.com/xtra2upv/" target="_blank" rel="noopener">Xtra2 UPV</a></li>
+    </ul>
+  </div>
+
+  <h1 class="portada__titulo">
+    <span class="linea linea--negra" data-ajustar>Reels que</span>
+    <span class="linea linea--papel" data-ajustar>se ven</span>
+    <span class="portada__final">hasta el final.</span>
+  </h1>
+
+  <figure class="portada__reel">
+    <div class="pantalla">
+      <video id="video-portada" src="assets/video/hermetikproject_DExfzjetgu6.mp4" poster="assets/poster/hermetikproject_DExfzjetgu6.jpg" muted loop playsinline preload="metadata" aria-label="Reel de Hermetik, cápsula Genesis Collection"></video>
+      <button class="sonido" type="button" data-sonido="video-portada" aria-pressed="false">Activar sonido</button>
+    </div>
+    <div class="linea-tiempo" aria-hidden="true">
+      <span class="linea-tiempo__pista"><span class="linea-tiempo__avance" id="avance-portada"></span></span>
+      <span class="linea-tiempo__tc" id="tc-portada">00:00 / 00:18</span>
+    </div>
+    <figcaption>Hermetik, enero de 2025. <strong>140 mil vistas.</strong></figcaption>
+  </figure>
+
+  <div class="portada__franja">
+    <p class="celda celda--negra">Tú grabas con el móvil.<br>Yo hago el resto.</p>
+    <p class="celda celda--roja"><span class="celda__grande">No es suerte. Es montaje.</span>Gancho en el primer segundo, cortes al ritmo de la música y subtítulos que se leen.</p>
+    <div class="celda celda--diana" aria-hidden="true">
+      <svg viewBox="0 0 120 120"><g fill="none" stroke="#000" stroke-width="1.2"><circle cx="60" cy="60" r="12"/><circle cx="60" cy="60" r="24"/><circle cx="60" cy="60" r="38"/><circle cx="60" cy="60" r="52"/><path d="M0 60h120M60 0v120"/></g><circle cx="60" cy="60" r="4" fill="#E2231A"/><circle cx="88" cy="24" r="3.5"/><circle cx="31" cy="92" r="3"/><circle cx="100" cy="72" r="2.5"/></svg>
+    </div>
+    <p class="celda celda--dato"><span class="cifra" data-cifra="total">1,47 M</span> vistas en 81 reels de tres cuentas.</p>
+  </div>
+</section>
+
+<!-- ============ TRABAJO ============ -->
+<section class="trabajo" id="reels" aria-labelledby="t-trabajo">
+  <div class="cabecera">
+    <h2 class="titular" id="t-trabajo">lo que he montado.</h2>
+    <p class="cabecera__nota">Toca un reel para verlo con sonido. Las vistas son las que marca Instagram a <span data-medido>17 de diciembre de 2026</span>.</p>
+  </div>
+  <div id="clientes"></div>
+</section>
+
+<!-- ============ RESULTADOS ============ -->
+<section class="resultados" id="resultados" aria-labelledby="t-resultados">
+  <div class="cabecera">
+    <h2 class="titular" id="t-resultados">cada barra es un reel.</h2>
+    <p class="cabecera__nota">Todos los reels de las tres cuentas, en orden de publicación y con la misma escala. Pasa por encima de una barra para ver sus datos.</p>
+  </div>
+  <div class="cifras" id="cifras"></div>
+  <div class="grafica" id="grafica"></div>
+  <details class="tabla-datos">
+    <summary>Ver los datos en una tabla</summary>
+    <div id="tabla"></div>
+  </details>
+</section>
+
+<!-- ============ MÉTODO ============ -->
+<section class="metodo" id="metodo" aria-labelledby="t-metodo">
+  <svg class="sol" viewBox="0 0 200 200" aria-hidden="true"><path fill="#fff" d="M100 0 L112 70 L170 30 L130 88 L200 100 L130 112 L170 170 L112 130 L100 200 L88 130 L30 170 L70 112 L0 100 L70 88 L30 30 L88 70 Z"/></svg>
+  <h2 class="metodo__titulo" id="t-metodo">tú grabas,<br>yo hago el resto.</h2>
+  <p class="metodo__lema">Un mes de reels sale de una sola tarde de grabación.</p>
+
+  <ol class="pasos">
+    <li>
+      <h3>Me pasas el material</h3>
+      <p>Todo el material del mes de una vez, en una carpeta compartida. Grabado con el móvil vale.</p>
+    </li>
+    <li>
+      <h3>Pagas el mes por adelantado</h3>
+      <p>Así reservo tus horas de edición y no hay retrasos.</p>
+    </li>
+    <li>
+      <h3>Recibes los reels en 72 horas</h3>
+      <p>Desde que tengo el material. Con música con licencia para redes, listos para subir.</p>
+    </li>
+    <li>
+      <h3>Pides cambios</h3>
+      <p>Cada reel incluye una ronda de cambios. Si necesitas otra, son 5 €.</p>
+    </li>
+  </ol>
+
+  <dl class="ficha">
+    <div><dt>Entrega</dt><dd>72 h</dd></div>
+    <div><dt>Cambios</dt><dd>1 ronda por reel</dd></div>
+    <div><dt>Música</dt><dd>Con licencia</dd></div>
+    <div><dt>Desde</dt><dd>València</dd></div>
+  </dl>
+  <svg class="espiral" viewBox="0 0 100 100" aria-hidden="true"><path fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" d="M50 50 m0 -4 a4 4 0 1 1 -4 4 a8 8 0 0 1 8 -8 a12 12 0 0 1 12 12 a16 16 0 0 1 -16 16 a20 20 0 0 1 -20 -20 a24 24 0 0 1 24 -24 a28 28 0 0 1 28 28 a32 32 0 0 1 -32 32"/></svg>
+</section>
+
+<!-- ============ TARIFAS ============ -->
+<section class="tarifas" id="tarifas" aria-labelledby="t-tarifas">
+  <h2 class="tarifas__titulo" id="t-tarifas" data-ajustar>Tarifas</h2>
+  <p class="tarifas__sub">Precios de lanzamiento, válidos hasta el 31 de marzo de 2027.</p>
+
+  <h3 class="grupo">Packs de reels para marca personal y negocios</h3>
+  <div class="packs packs--cuatro">
+    <article class="pack">
+      <h4 class="pack__nombre">Inicio</h4>
+      <p class="pack__cantidad">4 reels</p>
+      <p class="pack__precio">55 €<span>/mes</span></p>
+      <p class="pack__unidad">13,75 € por reel</p>
+      <ul><li>Cortes y subtítulos</li><li>Música con licencia</li><li>Gancho en el primer segundo</li></ul>
+    </article>
+    <article class="pack pack--destacado">
+      <p class="sello">Recomendado</p>
+      <h4 class="pack__nombre">Constante</h4>
+      <p class="pack__cantidad">8 reels</p>
+      <p class="pack__precio">100 €<span>/mes</span></p>
+      <p class="pack__unidad">12,50 € por reel</p>
+      <ul><li>Todo lo del Inicio</li><li>2 por semana</li><li>Portada de cada reel</li></ul>
+    </article>
+    <article class="pack">
+      <h4 class="pack__nombre">Diario</h4>
+      <p class="pack__cantidad">12 reels</p>
+      <p class="pack__precio">140 €<span>/mes</span></p>
+      <p class="pack__unidad">11,70 € por reel</p>
+      <ul><li>Todo lo del Constante</li><li>3 por semana</li><li>Calendario de publicación</li></ul>
+    </article>
+    <article class="pack">
+      <h4 class="pack__nombre">Máximo</h4>
+      <p class="pack__cantidad">20 reels</p>
+      <p class="pack__precio">200 €<span>/mes</span></p>
+      <p class="pack__unidad">10 € por reel</p>
+      <ul><li>Todo lo del Diario</li><li>5 por semana</li><li>Informe mensual de vistas</li></ul>
+    </article>
+  </div>
+
+  <h3 class="grupo">Marcas de ropa y producto</h3>
+  <div class="packs packs--tres">
+    <article class="pack">
+      <h4 class="pack__nombre">Pieza suelta</h4>
+      <p class="pack__cantidad">Reel de producto</p>
+      <p class="pack__precio">25 €</p>
+      <p class="pack__unidad">con tu material</p>
+      <ul><li>La prenda en el primer segundo</li><li>Ritmo a la música</li><li>Llamada a la acción: cuándo y dónde</li></ul>
+    </article>
+    <article class="pack pack--destacado">
+      <p class="sello">Para cada drop</p>
+      <h4 class="pack__nombre">Lanzamiento</h4>
+      <p class="pack__cantidad">Drop completo</p>
+      <p class="pack__precio">80 €</p>
+      <p class="pack__unidad">4 piezas</p>
+      <ul><li>Cuenta atrás (3 reels)</li><li>Reel del día del drop</li><li>Versión para stories</li></ul>
+    </article>
+    <article class="pack">
+      <h4 class="pack__nombre">Mensual</h4>
+      <p class="pack__cantidad">8 piezas</p>
+      <p class="pack__precio">150 €<span>/mes</span></p>
+      <p class="pack__unidad">18,75 € por pieza</p>
+      <ul><li>Lookbook, detalle y detrás de cámaras</li><li>Un rodaje, un mes de reels</li><li>Calendario de publicación</li></ul>
+    </article>
+  </div>
+
+  <h3 class="grupo">Extras</h3>
+  <dl class="extras">
+    <div><dt>Reel suelto, sin pack</dt><dd>15 €</dd></div>
+    <div><dt>De vídeo largo a clips: podcast, vlog o directo (10 clips)</dt><dd>120 €</dd></div>
+    <div><dt>Subtítulos en otro idioma (inglés, francés o valenciano)</dt><dd>+3 € por reel</dd></div>
+    <div><dt>Logo o intro animada en 3D</dt><dd>desde 60 €</dd></div>
+    <div><dt>Ronda extra de cambios</dt><dd>5 €</dd></div>
+    <div><dt>Entrega urgente en 24 h</dt><dd>+30 %</dd></div>
+  </dl>
+</section>
+
+<!-- ============ CONTACTO ============ -->
+<section class="contacto" id="contacto" aria-labelledby="t-contacto">
+  <h2 class="contacto__titulo" id="t-contacto" data-ajustar>¿Empezamos?</h2>
+  <div>
+    <p class="contacto__texto">Cuéntame qué cuenta llevas y cuántos reels quieres al mes. Te respondo con una propuesta y la fecha de la primera entrega.</p>
+    <a class="boton boton--grande" id="boton-contacto" href="https://www.linkedin.com/in/ricardo-roig-constantin-04709938a/" target="_blank" rel="noopener">Escríbeme</a>
+  </div>
+</section>
+
+</main>
+
+<footer class="pie">
+  <span>rrc.<sup>™</sup></span>
+  <span>Hecho a mano en València, 2026</span>
+  <a href="https://rrc-898.github.io/">rrc-898.github.io</a>
+</footer>
+
+<!-- Visor de reels con sonido -->
+<dialog class="visor" id="visor" aria-labelledby="visor-titulo">
+  <div class="visor__caja">
+    <video id="visor-video" controls playsinline></video>
+    <div class="visor__info">
+      <p class="visor__cuenta" id="visor-cuenta"></p>
+      <h3 id="visor-titulo"></h3>
+      <p class="visor__datos" id="visor-datos"></p>
+      <a class="boton" id="visor-enlace" target="_blank" rel="noopener">Ver en Instagram</a>
+      <button class="visor__cerrar" type="button" id="visor-cerrar">Cerrar</button>
+    </div>
+  </div>
+</dialog>
+
+<script src="assets/js/datos.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
