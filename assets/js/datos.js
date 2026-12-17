@@ -15,6 +15,10 @@ window.DATOS = {
    "tipo": "Equipo de aeronáutica de la UPV"
   }
  },
+ "global": {
+  "vistas": 1500000,
+  "reels": 200
+ },
  "destacados": [
   {
    "cuenta": "hermetikproject",

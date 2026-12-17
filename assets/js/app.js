@@ -201,7 +201,7 @@
       aria-label="Vistas de cada uno de los ${D.todos.length} reels, de 0 a ${miles(maximo)}. Los datos están en la tabla de debajo.">${rects}
       <rect class="zona" x="0" y="0" width="${ANCHO}" height="${ALTO}"/></svg>
     <div class="barras__etiquetas nota">${etiquetas}</div>
-    <div class="barras__pie"><span class="barras__total">${total.toLocaleString("es-ES").replace(/\./g, " ")}</span><span class="nota">vistas en total</span></div>
+    <div class="barras__pie"><span class="barras__total">${total.toLocaleString("es-ES").replace(/\./g, " ")}</span><span class="nota">vistas en los ${D.todos.length} reels de esta página</span></div>
     <div class="globo"></div>`;
   const globo = $(".globo", barras), zona = $(".zona", barras), svgB = $("svg", barras);
   zona.addEventListener("pointermove", (e) => {
@@ -216,7 +216,11 @@
   });
   zona.addEventListener("pointerleave", () => (globo.style.display = "none"));
 
-  $("#cifras").innerHTML = `<div><dt>vistas en ${D.todos.length} reels</dt><dd>${miles(total)}</dd></div>` +
+  // cifras globales (estimación de todo el trabajo) con «+»: redondas, se leen de un vistazo
+  const millones = (n) => { const m = n / 1e6; return `+${String(m).replace(".", ",")} ${m === 1 ? "millón" : "millones"}`; };
+  $("#cifras").innerHTML =
+    `<div class="cifra--global"><dt>de vistas en todo mi trabajo</dt><dd>${millones(D.global.vistas)}</dd></div>` +
+    `<div class="cifra--global"><dt>reels editados</dt><dd>+${D.global.reels}</dd></div>` +
     cuentas.map((c) => {
       const rs = porCuenta[c];
       const n = rs.length === 1 ? "1 tráiler" : `${rs.length} reels`;
@@ -266,7 +270,7 @@
       .from(poetico.words, { yPercent: 110, duration: 1.3, stagger: 0.09 }, 0.15)
       .from(".portada__bloque span", { yPercent: 100, clipPath: "inset(0 0 100% 0)", duration: 1.3, stagger: 0.12 }, 0.35)
       .from(".portada__reel", { y: 60, opacity: 0, duration: 1.4 }, 0.55)
-      .from(".portada__entrada, .portada__codigo, .portada .nota", { opacity: 0, duration: 1, stagger: 0.06 }, 0.9);
+      .from(".portada__entrada, .portada__acciones, .portada__codigo, .portada .nota", { opacity: 0, duration: 1, stagger: 0.06 }, 0.9);
 
     const scrub = (trigger, start = "top top", end = "bottom top") => ({ trigger, start, end, scrub: true });
     gsap.to(".sol", { yPercent: 40, ease: "none", scrollTrigger: scrub(".portada") });

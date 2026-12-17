@@ -53,7 +53,10 @@ for d in DESTACADOS:
     destacados.append({**d, "vistas": r["vistas"], "fecha": r["fecha"], "duracion": round(dur, 1),
                        "video": f"assets/video/{archivo}.mp4", "poster": f"assets/poster/{archivo}.jpg"})
 
-datos = {"medido": MEDIDO, "cuentas": CUENTAS, "destacados": destacados, "todos": todos}
+# Cifras globales de todo mi trabajo (también lo que no está en esta página): estimación propia, no medida
+GLOBAL = {"vistas": 1_500_000, "reels": 200}
+
+datos = {"medido": MEDIDO, "cuentas": CUENTAS, "global": GLOBAL, "destacados": destacados, "todos": todos}
 (RAIZ / "assets/js/datos.js").write_text(
     "// Generado por tools/datos.py: no editar a mano\nwindow.DATOS = "
     + json.dumps(datos, ensure_ascii=False, indent=1) + ";\n")
