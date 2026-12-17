@@ -94,14 +94,13 @@
     return el;
   }));
 
-  /* punto8: pantallas */
+  /* punto8: hoja de storyboard */
   $('[data-lista="punto8_data"]').append(...destacados("punto8_data").map((r, i) => {
-    const li = html(`<li class="pantalla${r.principal ? " pantalla--mejor" : ""}"><button type="button">
-      <span class="pantalla__cab"><span>P—${String(i + 1).padStart(2, "0")}</span><span>${mmss(r.duracion)}</span></span>
-      ${medio(r, "pantalla__img")}
-      ${r.principal ? '<span class="pantalla__sello">el más visto</span>' : ""}
-      <span class="pantalla__titulo">${r.titulo}</span>
-      <span class="pantalla__vistas">${miles(r.vistas)}<small>vistas · ${r.detalle.toLowerCase()}</small></span>
+    const li = html(`<li class="vineta"><button type="button">
+      <span class="vineta__cab"><span>Esc. ${String(i + 1).padStart(2, "0")}</span><span>${mmss(r.duracion)}</span></span>
+      <span class="vineta__marco">${medio(r, "vineta__img")}${r.principal ? '<span class="vineta__sello">el más visto</span>' : ""}</span>
+      <span class="vineta__titulo">${r.titulo}</span>
+      <span class="vineta__notas"><span><b>${miles(r.vistas)}</b> vistas</span><span>${r.detalle}</span></span>
     </button></li>`);
     li.firstElementChild.setAttribute("aria-label", `Ver «${r.titulo}», punto8, ${miles(r.vistas)} vistas`);
     li.firstElementChild.addEventListener("click", () => abrirVisor(r));
@@ -132,7 +131,7 @@
   }));
 
   /* reproducción: al pasar el ratón (escritorio) o al entrar en pantalla (móvil) */
-  const miniaturas = $$(".contacto-foto, .pantalla button, .lamina");
+  const miniaturas = $$(".contacto-foto, .vineta button, .lamina");
   if (!quieto) {
     if (conHover) {
       miniaturas.forEach((m) => {
