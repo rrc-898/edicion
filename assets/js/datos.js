@@ -4,21 +4,30 @@ window.DATOS = {
  "cuentas": {
   "hermetikproject": {
    "nombre": "Hermetik",
-   "tipo": "Marca de ropa",
-   "color": "tinta"
+   "tipo": "Marca de ropa"
   },
   "_lowkost": {
    "nombre": "LOW KOST",
-   "tipo": "Grupo de música",
-   "color": "rojo"
+   "tipo": "Grupo de música"
   },
   "xtra2upv": {
    "nombre": "Xtra2 UPV",
-   "tipo": "Equipo de aeronáutica de la UPV",
-   "color": "cielo"
+   "tipo": "Equipo de aeronáutica de la UPV"
   }
  },
  "destacados": [
+  {
+   "cuenta": "hermetikproject",
+   "codigo": "DE5fS60Nbvk",
+   "titulo": "Planchando al atardecer",
+   "forma": "v",
+   "portada": true,
+   "vistas": 39700,
+   "fecha": "2025-01-16",
+   "duracion": 18.7,
+   "video": "assets/video/hermetikproject_DE5fS60Nbvk.mp4",
+   "poster": "assets/poster/hermetikproject_DE5fS60Nbvk.jpg"
+  },
   {
    "cuenta": "hermetikproject",
    "codigo": "DExfzjetgu6",
@@ -26,6 +35,7 @@ window.DATOS = {
    "forma": "v",
    "vistas": 140000,
    "fecha": "2025-01-13",
+   "duracion": 18.5,
    "video": "assets/video/hermetikproject_DExfzjetgu6.mp4",
    "poster": "assets/poster/hermetikproject_DExfzjetgu6.jpg"
   },
@@ -36,28 +46,20 @@ window.DATOS = {
    "forma": "v",
    "vistas": 74700,
    "fecha": "2025-01-29",
+   "duracion": 10.3,
    "video": "assets/video/hermetikproject_DFa9pP2Nyu0.mp4",
    "poster": "assets/poster/hermetikproject_DFa9pP2Nyu0.jpg"
   },
   {
    "cuenta": "hermetikproject",
-   "codigo": "DFF4ZDlNM1p",
-   "titulo": "Street vibes, sudadera con cremallera",
+   "codigo": "DFs4VUYNqr7",
+   "titulo": "El logo, dentro del plano",
    "forma": "v",
-   "vistas": 74000,
-   "fecha": "2025-01-21",
-   "video": "assets/video/hermetikproject_DFF4ZDlNM1p.mp4",
-   "poster": "assets/poster/hermetikproject_DFF4ZDlNM1p.jpg"
-  },
-  {
-   "cuenta": "hermetikproject",
-   "codigo": "DEk1hlENAfB",
-   "titulo": "Unboxing: a little bit of color",
-   "forma": "v",
-   "vistas": 67200,
-   "fecha": "2025-01-08",
-   "video": "assets/video/hermetikproject_DEk1hlENAfB.mp4",
-   "poster": "assets/poster/hermetikproject_DEk1hlENAfB.jpg"
+   "vistas": 44400,
+   "fecha": "2025-02-05",
+   "duracion": 12.5,
+   "video": "assets/video/hermetikproject_DFs4VUYNqr7.mp4",
+   "poster": "assets/poster/hermetikproject_DFs4VUYNqr7.jpg"
   },
   {
    "cuenta": "hermetikproject",
@@ -66,98 +68,103 @@ window.DATOS = {
    "forma": "v",
    "vistas": 62800,
    "fecha": "2025-02-24",
+   "duracion": 6.4,
    "video": "assets/video/hermetikproject_DGd9udgtKjJ.mp4",
    "poster": "assets/poster/hermetikproject_DGd9udgtKjJ.jpg"
   },
   {
+   "cuenta": "hermetikproject",
+   "codigo": "DEaNsS5tns6",
+   "titulo": "Avenida, con el logo integrado",
+   "forma": "v",
+   "vistas": 1246,
+   "fecha": "2025-01-04",
+   "duracion": 6.0,
+   "video": "assets/video/hermetikproject_DEaNsS5tns6.mp4",
+   "poster": "assets/poster/hermetikproject_DEaNsS5tns6.jpg"
+  },
+  {
+   "cuenta": "hermetikproject",
+   "codigo": "DFfymKlNhka",
+   "titulo": "Parking",
+   "forma": "v",
+   "vistas": 45400,
+   "fecha": "2025-01-31",
+   "duracion": 16.5,
+   "video": "assets/video/hermetikproject_DFfymKlNhka.mp4",
+   "poster": "assets/poster/hermetikproject_DFfymKlNhka.jpg"
+  },
+  {
+   "cuenta": "hermetikproject",
+   "codigo": "DEk1hlENAfB",
+   "titulo": "Unboxing",
+   "forma": "v",
+   "vistas": 67200,
+   "fecha": "2025-01-08",
+   "duracion": 13.9,
+   "video": "assets/video/hermetikproject_DEk1hlENAfB.mp4",
+   "poster": "assets/poster/hermetikproject_DEk1hlENAfB.jpg"
+  },
+  {
    "cuenta": "_lowkost",
    "codigo": "DfknzmIMkfb",
-   "titulo": "Estreno de «Jugà fosca»",
+   "titulo": "Jugà fosca",
+   "detalle": "Estreno del single",
    "forma": "v",
    "vistas": 74800,
    "fecha": "2026-11-10",
+   "duracion": 28.0,
    "video": "assets/video/lowkost_DfknzmIMkfb.mp4",
    "poster": "assets/poster/lowkost_DfknzmIMkfb.jpg"
   },
   {
    "cuenta": "_lowkost",
    "codigo": "DgGMijsCP0i",
-   "titulo": "Estreno de «L’últim carrer»",
+   "titulo": "L’últim carrer",
+   "detalle": "Estreno del single",
    "forma": "v",
    "vistas": 66900,
    "fecha": "2026-11-23",
+   "duracion": 21.8,
    "video": "assets/video/lowkost_DgGMijsCP0i.mp4",
    "poster": "assets/poster/lowkost_DgGMijsCP0i.jpg"
   },
   {
    "cuenta": "_lowkost",
    "codigo": "DeZ3Pd7CV6y",
-   "titulo": "«Castanyà» con Arre AK",
+   "titulo": "Castanyà",
+   "detalle": "Con Arre AK, ya en plataformas",
    "forma": "v",
    "vistas": 27600,
    "fecha": "2026-10-12",
+   "duracion": 14.4,
    "video": "assets/video/lowkost_DeZ3Pd7CV6y.mp4",
    "poster": "assets/poster/lowkost_DeZ3Pd7CV6y.jpg"
   },
   {
    "cuenta": "_lowkost",
-   "codigo": "DePjCh6CB20",
-   "titulo": "«Castanyà», videoclip (fragmento)",
-   "forma": "h",
-   "vistas": 21800,
-   "fecha": "2026-10-08",
-   "video": "assets/video/lowkost_DePjCh6CB20.mp4",
-   "poster": "assets/poster/lowkost_DePjCh6CB20.jpg"
-  },
-  {
-   "cuenta": "_lowkost",
-   "codigo": "DeH4oXQCRhu",
-   "titulo": "«Castanyà», adelanto",
-   "forma": "h",
-   "vistas": 20600,
-   "fecha": "2026-10-05",
-   "video": "assets/video/lowkost_DeH4oXQCRhu.mp4",
-   "poster": "assets/poster/lowkost_DeH4oXQCRhu.jpg"
+   "codigo": "Df5Rdv_MU73",
+   "titulo": "L’últim carrer",
+   "detalle": "Cuenta atrás",
+   "forma": "v",
+   "vistas": 19300,
+   "fecha": "2026-11-18",
+   "duracion": 10.0,
+   "video": "assets/video/lowkost_Df5Rdv_MU73.mp4",
+   "poster": "assets/poster/lowkost_Df5Rdv_MU73.jpg"
   },
   {
    "cuenta": "xtra2upv",
    "codigo": "DYQB9OQNEZ_",
-   "titulo": "Presentación del avión LINCE",
+   "titulo": "Reescribimos las reglas del vuelo",
+   "detalle": "Tráiler de la presentación de LINCE, el nuevo avión del equipo.",
    "forma": "h",
+   "principal": true,
    "vistas": 26300,
    "fecha": "2026-05-12",
+   "duracion": 44.6,
    "video": "assets/video/xtra2upv_DYQB9OQNEZ_.mp4",
    "poster": "assets/poster/xtra2upv_DYQB9OQNEZ_.jpg"
-  },
-  {
-   "cuenta": "xtra2upv",
-   "codigo": "Dam3cFoNLHg",
-   "titulo": "Air Cargo Challenge, día 3: la final (fragmento)",
-   "forma": "h",
-   "vistas": 23800,
-   "fecha": "2026-07-10",
-   "video": "assets/video/xtra2upv_Dam3cFoNLHg.mp4",
-   "poster": "assets/poster/xtra2upv_Dam3cFoNLHg.jpg"
-  },
-  {
-   "cuenta": "xtra2upv",
-   "codigo": "DQLxL8eDboy",
-   "titulo": "El equipo en València Digital Summit 2025 (fragmento)",
-   "forma": "h",
-   "vistas": 8478,
-   "fecha": "2025-10-24",
-   "video": "assets/video/xtra2upv_DQLxL8eDboy.mp4",
-   "poster": "assets/poster/xtra2upv_DQLxL8eDboy.jpg"
-  },
-  {
-   "cuenta": "xtra2upv",
-   "codigo": "DaS7mputVxM",
-   "titulo": "Air Cargo Challenge, día 2: primeros vuelos (fragmento)",
-   "forma": "h",
-   "vistas": 8382,
-   "fecha": "2026-07-02",
-   "video": "assets/video/xtra2upv_DaS7mputVxM.mp4",
-   "poster": "assets/poster/xtra2upv_DaS7mputVxM.jpg"
   }
  ],
  "todos": [
@@ -325,183 +332,9 @@ window.DATOS = {
   },
   {
    "cuenta": "xtra2upv",
-   "codigo": "DgvGvLWt4ub",
-   "vistas": 2069,
-   "fecha": "2026-12-09"
-  },
-  {
-   "cuenta": "xtra2upv",
-   "codigo": "DgpIC28MwsG",
-   "vistas": 1374,
-   "fecha": "2026-12-07"
-  },
-  {
-   "cuenta": "xtra2upv",
-   "codigo": "Df5D4V4xCuL",
-   "vistas": 2385,
-   "fecha": "2026-11-18"
-  },
-  {
-   "cuenta": "xtra2upv",
-   "codigo": "DdipdEnNhcR",
-   "vistas": 2739,
-   "fecha": "2026-09-21"
-  },
-  {
-   "cuenta": "xtra2upv",
-   "codigo": "DdeHJNVs5_i",
-   "vistas": 1753,
-   "fecha": "2026-09-19"
-  },
-  {
-   "cuenta": "xtra2upv",
-   "codigo": "DdbowGXNbxD",
-   "vistas": 3311,
-   "fecha": "2026-09-18"
-  },
-  {
-   "cuenta": "xtra2upv",
-   "codigo": "Dc_GAiHNmmj",
-   "vistas": 7051,
-   "fecha": "2026-09-07"
-  },
-  {
-   "cuenta": "xtra2upv",
-   "codigo": "DcyahdgtCy9",
-   "vistas": 2553,
-   "fecha": "2026-09-02"
-  },
-  {
-   "cuenta": "xtra2upv",
-   "codigo": "Daxldurtn1K",
-   "vistas": 1330,
-   "fecha": "2026-07-14"
-  },
-  {
-   "cuenta": "xtra2upv",
-   "codigo": "Dam3cFoNLHg",
-   "vistas": 23800,
-   "fecha": "2026-07-10"
-  },
-  {
-   "cuenta": "xtra2upv",
-   "codigo": "DaS7mputVxM",
-   "vistas": 8382,
-   "fecha": "2026-07-02"
-  },
-  {
-   "cuenta": "xtra2upv",
-   "codigo": "DaSbntZNPST",
-   "vistas": 1089,
-   "fecha": "2026-07-02"
-  },
-  {
-   "cuenta": "xtra2upv",
-   "codigo": "DZVp2IONPke",
-   "vistas": 1761,
-   "fecha": "2026-06-08"
-  },
-  {
-   "cuenta": "xtra2upv",
-   "codigo": "DY2wAdVNusd",
-   "vistas": 1514,
-   "fecha": "2026-05-27"
-  },
-  {
-   "cuenta": "xtra2upv",
-   "codigo": "DYj_dkatmzo",
-   "vistas": 2085,
-   "fecha": "2026-05-20"
-  },
-  {
-   "cuenta": "xtra2upv",
    "codigo": "DYQB9OQNEZ_",
    "vistas": 26300,
    "fecha": "2026-05-12"
-  },
-  {
-   "cuenta": "xtra2upv",
-   "codigo": "DYFAlottlb0",
-   "vistas": 3229,
-   "fecha": "2026-05-08"
-  },
-  {
-   "cuenta": "xtra2upv",
-   "codigo": "DXMrS25DSAs",
-   "vistas": 3173,
-   "fecha": "2026-04-16"
-  },
-  {
-   "cuenta": "xtra2upv",
-   "codigo": "DVwY3kfjcqW",
-   "vistas": 1885,
-   "fecha": "2026-03-11"
-  },
-  {
-   "cuenta": "xtra2upv",
-   "codigo": "DVRcSBKDbRP",
-   "vistas": 2702,
-   "fecha": "2026-02-27"
-  },
-  {
-   "cuenta": "xtra2upv",
-   "codigo": "DS-bfjAjZfl",
-   "vistas": 3413,
-   "fecha": "2026-01-01"
-  },
-  {
-   "cuenta": "xtra2upv",
-   "codigo": "DQLxL8eDboy",
-   "vistas": 8478,
-   "fecha": "2025-10-24"
-  },
-  {
-   "cuenta": "xtra2upv",
-   "codigo": "DMD3Xj5Nxmx",
-   "vistas": 4047,
-   "fecha": "2025-07-13"
-  },
-  {
-   "cuenta": "xtra2upv",
-   "codigo": "DMC36sTt9cI",
-   "vistas": 1289,
-   "fecha": "2025-07-13"
-  },
-  {
-   "cuenta": "xtra2upv",
-   "codigo": "DL-Mo8HtvCE",
-   "vistas": 6864,
-   "fecha": "2025-07-11"
-  },
-  {
-   "cuenta": "xtra2upv",
-   "codigo": "DL9zIxpNGX1",
-   "vistas": 2063,
-   "fecha": "2025-07-11"
-  },
-  {
-   "cuenta": "xtra2upv",
-   "codigo": "DL9fN8zMpN6",
-   "vistas": 1488,
-   "fecha": "2025-07-11"
-  },
-  {
-   "cuenta": "xtra2upv",
-   "codigo": "DL8T0uNMMwi",
-   "vistas": 3841,
-   "fecha": "2025-07-10"
-  },
-  {
-   "cuenta": "xtra2upv",
-   "codigo": "DL7Kim-tovo",
-   "vistas": 2134,
-   "fecha": "2025-07-10"
-  },
-  {
-   "cuenta": "xtra2upv",
-   "codigo": "DL7IVnVtJDQ",
-   "vistas": 2296,
-   "fecha": "2025-07-10"
   },
   {
    "cuenta": "_lowkost",
@@ -514,12 +347,6 @@ window.DATOS = {
    "codigo": "DfknzmIMkfb",
    "vistas": 74800,
    "fecha": "2026-11-10"
-  },
-  {
-   "cuenta": "_lowkost",
-   "codigo": "DeH4oXQCRhu",
-   "vistas": 20600,
-   "fecha": "2026-10-05"
   },
   {
    "cuenta": "_lowkost",
@@ -538,12 +365,6 @@ window.DATOS = {
    "codigo": "Df9sK83MiFy",
    "vistas": 7266,
    "fecha": "2026-11-20"
-  },
-  {
-   "cuenta": "_lowkost",
-   "codigo": "Df70NkXMfiE",
-   "vistas": 10200,
-   "fecha": "2026-11-19"
   },
   {
    "cuenta": "_lowkost",
@@ -568,12 +389,6 @@ window.DATOS = {
    "codigo": "DfQJ2CXxLqr",
    "vistas": 17300,
    "fecha": "2026-11-02"
-  },
-  {
-   "cuenta": "_lowkost",
-   "codigo": "DfFtqyrs_eU",
-   "vistas": 17700,
-   "fecha": "2026-10-29"
   },
   {
    "cuenta": "_lowkost",
@@ -610,12 +425,6 @@ window.DATOS = {
    "codigo": "DeZ3Pd7CV6y",
    "vistas": 27600,
    "fecha": "2026-10-12"
-  },
-  {
-   "cuenta": "_lowkost",
-   "codigo": "DePjCh6CB20",
-   "vistas": 21800,
-   "fecha": "2026-10-08"
   },
   {
    "cuenta": "_lowkost",

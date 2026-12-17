@@ -1,10 +1,15 @@
-"""Genera assets/js/datos.js a partir de tools/reels.tsv (vistas leídas de Instagram)
-y de la lista de reels destacados de abajo. Uso: python3 tools/datos.py"""
-import csv, datetime, json, pathlib
+"""Genera assets/js/datos.js a partir de tools/reels.tsv (vistas leídas de Instagram) y de las listas de abajo.
+Uso: python3 tools/datos.py"""
+import csv
+import datetime
+import json
+import pathlib
+import subprocess
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 MEDIDO = "2026-12-17"
 A = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_"
+
 
 def fecha(codigo):  # fecha de publicación a partir del código del reel
     n = 0
@@ -13,39 +18,40 @@ def fecha(codigo):  # fecha de publicación a partir del código del reel
     ms = (n >> 23) + 1314220021721
     return datetime.datetime.fromtimestamp(ms / 1000, datetime.UTC).date().isoformat()
 
+
 CUENTAS = {
-    "hermetikproject": {"nombre": "Hermetik", "tipo": "Marca de ropa", "color": "tinta"},
-    "_lowkost": {"nombre": "LOW KOST", "tipo": "Grupo de música", "color": "rojo"},
-    "xtra2upv": {"nombre": "Xtra2 UPV", "tipo": "Equipo de aeronáutica de la UPV", "color": "cielo"},
+    "hermetikproject": {"nombre": "Hermetik", "tipo": "Marca de ropa"},
+    "_lowkost": {"nombre": "LOW KOST", "tipo": "Grupo de música"},
+    "xtra2upv": {"nombre": "Xtra2 UPV", "tipo": "Equipo de aeronáutica de la UPV"},
 }
 
-# Reels que se muestran en el escaparate (archivo en assets/video y assets/poster)
-DESTACADOS = [
-    ("hermetikproject", "DExfzjetgu6", "Genesis Collection, cápsula FW24", "v"),
-    ("hermetikproject", "DFa9pP2Nyu0", "The big apple", "v"),
-    ("hermetikproject", "DFF4ZDlNM1p", "Street vibes, sudadera con cremallera", "v"),
-    ("hermetikproject", "DEk1hlENAfB", "Unboxing: a little bit of color", "v"),
-    ("hermetikproject", "DGd9udgtKjJ", "El outfit completo", "v"),
-    ("_lowkost", "DfknzmIMkfb", "Estreno de «Jugà fosca»", "v"),
-    ("_lowkost", "DgGMijsCP0i", "Estreno de «L’últim carrer»", "v"),
-    ("_lowkost", "DeZ3Pd7CV6y", "«Castanyà» con Arre AK", "v"),
-    ("_lowkost", "DePjCh6CB20", "«Castanyà», videoclip (fragmento)", "h"),
-    ("_lowkost", "DeH4oXQCRhu", "«Castanyà», adelanto", "h"),
-    ("xtra2upv", "DYQB9OQNEZ_", "Presentación del avión LINCE", "h"),
-    ("xtra2upv", "Dam3cFoNLHg", "Air Cargo Challenge, día 3: la final (fragmento)", "h"),
-    ("xtra2upv", "DQLxL8eDboy", "El equipo en València Digital Summit 2025 (fragmento)", "h"),
-    ("xtra2upv", "DaS7mputVxM", "Air Cargo Challenge, día 2: primeros vuelos (fragmento)", "h"),
-]
+# Qué reels de cada cuenta son míos (los demás no cuentan en los resultados)
+NO_MIOS = {  # LOW KOST: piezas horizontales de los videoclips
+    "DeH4oXQCRhu", "DePjCh6CB20", "Df70NkXMfiE", "DfFtqyrs_eU",
+}
+XTRA2_MIOS = {"DYQB9OQNEZ_"}  # tráiler de LINCE (los unboxings son stories)
+
+# Escaparate: (cuenta, código, título, forma v/h). El archivo es assets/video/<cuenta sin _>_<código>.mp4
+DESTACADOS = json.loads((RAIZ / "tools/destacados.json").read_text())
+
+
+def mio(cuenta, codigo):
+    if cuenta == "xtra2upv":
+        return codigo in XTRA2_MIOS
+    return codigo not in NO_MIOS
+
 
 filas = list(csv.DictReader(open(RAIZ / "tools/reels.tsv"), delimiter="\t"))
-todos = [{"cuenta": f["cuenta"], "codigo": f["codigo"], "vistas": int(f["vistas"]),
-          "fecha": fecha(f["codigo"])} for f in filas]
+todos = [{"cuenta": f["cuenta"], "codigo": f["codigo"], "vistas": int(f["vistas"]), "fecha": fecha(f["codigo"])}
+         for f in filas if mio(f["cuenta"], f["codigo"])]
 vistas = {r["codigo"]: r for r in todos}
 destacados = []
-for cuenta, codigo, titulo, forma in DESTACADOS:
-    archivo = cuenta.lstrip("_") + "_" + codigo
-    destacados.append({"cuenta": cuenta, "codigo": codigo, "titulo": titulo, "forma": forma,
-                       "vistas": vistas[codigo]["vistas"], "fecha": vistas[codigo]["fecha"],
+for d in DESTACADOS:
+    archivo = d["cuenta"].lstrip("_") + "_" + d["codigo"]
+    r = vistas[d["codigo"]]
+    dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
+                                str(RAIZ / f"assets/video/{archivo}.mp4")], capture_output=True, text=True).stdout)
+    destacados.append({**d, "vistas": r["vistas"], "fecha": r["fecha"], "duracion": round(dur, 1),
                        "video": f"assets/video/{archivo}.mp4", "poster": f"assets/poster/{archivo}.jpg"})
 
 datos = {"medido": MEDIDO, "cuentas": CUENTAS, "destacados": destacados, "todos": todos}

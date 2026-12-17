@@ -1,20 +1,22 @@
-# rrc. · edición de reels
+# rrc™ · edición de reels
 
 Portfolio of my short-form video editing work (Hermetik, LOW KOST, Xtra2 UPV): reels, real view counts, workflow and 2027 rates. Plain HTML/CSS/JS, no build step, served by GitHub Pages.
 
 ---
 
-Portfolio de edición de reels. HTML, CSS y JS a mano, sin dependencias.
+Portfolio de edición de reels. HTML, CSS y JS sin paso de compilación.
 
-- `index.html`: portada, trabajo, resultados, cómo trabajo, tarifas y contacto.
-- `assets/js/datos.js`: **generado** por `tools/datos.py` a partir de `tools/reels.tsv` (vistas de cada reel, leídas de Instagram) y de la lista `DESTACADOS`.
-- `assets/video`, `assets/poster`: reels recodificados para web (H.264, 720p vertical / 1280×720 horizontal, máx. 40 s).
+- `index.html`: portada, trabajo (Hermetik, LOW KOST, Xtra2 y el documental), resultados, cómo trabajo, tarifas y contacto.
+- `assets/js/datos.js`: **generado** por `tools/datos.py` a partir de `tools/reels.tsv` (vistas de cada reel, leídas de Instagram) y de `tools/destacados.json` (los reels del escaparate).
+- `assets/video`, `assets/poster`: reels recodificados para web (H.264, 720 de ancho en vertical, 1280×720 el tráiler).
+- `assets/vendor`: GSAP 3.15 (con ScrollTrigger y SplitText) y Lenis 1.3, copiados de npm.
+- `assets/fonts`: Mazius Display, Apfel Grotezk y Necto Mono (Collletttivo, OFL) y Anton (OFL). Licencias en `assets/fonts/licencias/`.
 
 ## Actualizar las vistas o añadir un reel
 
-1. Edita `tools/reels.tsv` (cuenta, código del reel, vistas) y, si el reel va al escaparate, añádelo a `DESTACADOS` en `tools/datos.py`.
-2. Pon su vídeo en `assets/video/<cuenta>_<código>.mp4` y su póster en `assets/poster/` (mismo nombre, `.jpg`).
-3. `python3 tools/datos.py` y cambia `MEDIDO` por la fecha de la medición.
+1. Edita `tools/reels.tsv` (cuenta, código del reel, vistas). Si el reel va al escaparate, añádelo a `tools/destacados.json`.
+2. Pon su vídeo en `assets/video/<cuenta sin _>_<código>.mp4` y su póster en `assets/poster/` (mismo nombre, `.jpg`).
+3. Cambia `MEDIDO` en `tools/datos.py` por la fecha de la medición y ejecuta `python3 tools/datos.py`.
 
 ## Probar en local
 
@@ -22,4 +24,4 @@ Portfolio de edición de reels. HTML, CSS y JS a mano, sin dependencias.
 python3 -m http.server 8899
 ```
 
-Los vídeos de los clientes son suyos; se muestran como muestra de trabajo.
+Los vídeos son de los clientes; se muestran como muestra de trabajo.
