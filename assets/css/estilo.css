@@ -244,8 +244,7 @@ button { font: inherit; color: inherit; }
 
 /* ---------- RESULTADOS ---------- */
 .resultados { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 18px; row-gap: 40px; }
-.resultados .titulo-poetico { grid-column: 1 / 9; }
-.resultados__texto { grid-column: 9 / 13; align-self: end; max-width: 34ch; }
+.resultados .titulo-poetico { grid-column: 1 / -1; }
 .barras { grid-column: 1 / -1; position: relative; }
 .barras svg { width: 100%; height: clamp(220px, 30vw, 420px); overflow: visible; }
 .barras rect { fill: var(--tinta); }

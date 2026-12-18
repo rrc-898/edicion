@@ -24,7 +24,6 @@
   const titulos = Object.fromEntries(D.destacados.map((r) => [r.codigo, r.titulo]));
 
   $$("[data-medido]").forEach((el) => (el.textContent = fechaLarga(D.medido)));
-  $$("[data-n-reels]").forEach((el) => (el.textContent = porCuenta.hermetikproject.length));
 
   let lenis = null;
   const visor = $("#visor"), vv = $("#visor-video");
