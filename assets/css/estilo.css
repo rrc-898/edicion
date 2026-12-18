@@ -74,24 +74,24 @@ button { font: inherit; color: inherit; }
 .cabeza {
   position: fixed; inset: 0 0 auto; z-index: 60;
   display: flex; align-items: baseline; gap: clamp(16px, 3vw, 44px);
-  padding: 20px var(--m);
+  padding: 22px var(--m);
   color: #fff; mix-blend-mode: difference;
-  font-size: 14px;
+  font-size: 16px;
 }
 .cabeza a { text-decoration: none; }
-.cabeza__marca { font: 700 22px/1 var(--texto); letter-spacing: -.03em; }
+.cabeza__marca { font: 700 27px/1 var(--texto); letter-spacing: -.03em; }
 .cabeza__marca span { font-size: .5em; vertical-align: super; }
-.cabeza__nav { display: flex; gap: 26px; }
+.cabeza__nav { display: flex; gap: 30px; }
 .cabeza__nav a, .cabeza__cta { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .35s; padding-bottom: 2px; }
 .cabeza__nav a:hover, .cabeza__cta:hover, .cabeza__cta { background-size: 100% 1px; }
 .cabeza__cta { font-weight: 700; }
 
 .tc {
   display: flex; align-items: center; gap: 8px; margin-right: auto;
-  font: 400 11px/1 var(--mono); letter-spacing: .08em;
+  font: 400 13px/1 var(--mono); letter-spacing: .08em;
   font-variant-numeric: tabular-nums;
 }
-.tc__rec { width: 7px; height: 7px; background: currentColor; }
+.tc__rec { width: 8px; height: 8px; background: currentColor; }
 
 /* ---------- PORTADA ---------- */
 .portada {
