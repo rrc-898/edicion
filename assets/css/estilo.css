@@ -267,11 +267,6 @@ button { font: inherit; color: inherit; }
 .resultados__cifras div + div { padding-left: 18px; border-left: 1px solid var(--tinta); }
 .resultados__cifras dt { font: 400 11px/1.35 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
 .resultados__cifras dd { font: 500 clamp(40px, 4.4vw, 76px)/.95 var(--texto); letter-spacing: -.05em; }
-.tabla-datos { grid-column: 1 / -1; font-size: 14px; }
-.tabla-datos summary { cursor: pointer; font: 400 11px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
-.tabla-datos table { margin-top: 16px; border-collapse: collapse; width: min(100%, 620px); font-variant-numeric: tabular-nums; }
-.tabla-datos th, .tabla-datos td { text-align: left; padding: 5px 12px 5px 0; border-bottom: 1px solid rgba(20,20,20,.25); }
-.tabla-datos td:last-child, .tabla-datos th:last-child { text-align: right; padding-right: 0; }
 
 /* ---------- MÉTODO ---------- */
 .metodo { position: relative; background: var(--cobalto); color: var(--hueso); overflow: hidden; }
@@ -514,3 +509,7 @@ button { font: inherit; color: inherit; }
   .creditos__que { order: 2; }
 }
 .subida__etiqueta--ini { transform: translateY(-4px); padding-left: 0; }
+/* con dos cuentas medidas, cada una ocupa la mitad */
+@media (min-width: 721px) {
+  .resultados__cifras div:nth-child(3):nth-last-child(2), .resultados__cifras div:nth-child(4):last-child { grid-column: span 3; }
+}

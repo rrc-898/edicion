@@ -228,7 +228,7 @@
   const barras = $("#barras");
   barras.innerHTML = `
     <svg viewBox="0 0 ${ANCHO} ${ALTO}" preserveAspectRatio="none" role="img"
-      aria-label="Vistas de cada uno de los ${D.todos.length} reels, de 0 a ${miles(maximo)}. Los datos están en la tabla de debajo.">${rects}
+      aria-label="Vistas de cada uno de los ${D.todos.length} reels, de 0 a ${miles(maximo)}.">${rects}
       <rect class="zona" x="0" y="0" width="${ANCHO}" height="${ALTO}"/></svg>
     <div class="barras__etiquetas nota">${etiquetas}</div>
     <div class="barras__pie"><span class="barras__total">${total.toLocaleString("es-ES").replace(/\./g, " ")}</span><span class="nota">vistas en los ${D.todos.length} reels de esta página</span></div>
@@ -257,10 +257,6 @@
       return `<div><dt>${D.cuentas[c].nombre} · ${n}</dt><dd>${miles(rs.reduce((s, r) => s + r.vistas, 0))}</dd></div>`;
     }).join("");
 
-  $("#tabla").innerHTML = `<table><thead><tr><th>Cuenta</th><th>Publicado</th><th>Vistas</th></tr></thead><tbody>${
-    cuentas.flatMap((c) => porCuenta[c].map((r) =>
-      `<tr><td>${D.cuentas[c].nombre}</td><td><a href="${urlReel(r)}" target="_blank" rel="noopener">${fechaLarga(r.fecha)}</a></td><td>${r.vistas.toLocaleString("es-ES")}</td></tr>`)).join("")
-  }</tbody></table>`;
 
   /* ---------- timecode de la página ---------- */
   const tc = $("#tc");
