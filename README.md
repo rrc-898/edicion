@@ -25,3 +25,5 @@ python3 -m http.server 8899
 ```
 
 Los vídeos son de los clientes; se muestran como muestra de trabajo.
+
+- Antes de publicar: `tools/version.sh` cambia la versión de los enlaces al CSS y al JS para que el navegador no use la caché antigua.
