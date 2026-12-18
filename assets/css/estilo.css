@@ -513,3 +513,12 @@ button { font: inherit; color: inherit; }
 @media (min-width: 721px) {
   .resultados__cifras div:nth-child(3):nth-last-child(2), .resultados__cifras div:nth-child(4):last-child { grid-column: span 3; }
 }
+/* resultados: nota de la caída de Hermetik */
+.barras__plot { position: relative; }
+.barras__drop { position: absolute; right: 0; bottom: 3%; height: 56%; border-left: 1.5px dashed var(--bermellon-texto); display: flex; flex-direction: column; align-items: flex-end; text-align: right; pointer-events: none; }
+.barras__drop-texto { font: 400 clamp(18px, 1.9vw, 30px)/1 var(--poetica); color: var(--bermellon-texto); white-space: nowrap; background: var(--papel); padding: 2px 0 4px 8px; }
+.barras__drop .nota { margin-top: 4px; white-space: nowrap; background: var(--papel); padding-left: 8px; }
+@media (max-width: 720px) {
+  .barras__drop { height: 66%; }
+  .barras__drop-texto { font-size: 16px; }
+}

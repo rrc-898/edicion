@@ -24,7 +24,7 @@
   const titulos = Object.fromEntries(D.destacados.map((r) => [r.codigo, r.titulo]));
 
   $$("[data-medido]").forEach((el) => (el.textContent = fechaLarga(D.medido)));
-  $$("[data-n-reels]").forEach((el) => (el.textContent = D.todos.length));
+  $$("[data-n-reels]").forEach((el) => (el.textContent = porCuenta.hermetikproject.length));
 
   let lenis = null;
   const visor = $("#visor"), vv = $("#visor-video");
@@ -207,31 +207,35 @@
     b.textContent = v.muted ? "Activar sonido" : "Silenciar";
   }));
 
-  /* ---------- resultados: código de barras de vistas ---------- */
+  /* ---------- resultados: código de barras de vistas (Hermetik, reel a reel) ---------- */
   const cuentas = Object.keys(D.cuentas);
-  const maximo = Math.max(...D.todos.map((r) => r.vistas));
-  const HUECO = 3, ANCHO = 1000, ALTO = 300;
-  const paso = ANCHO / (D.todos.length + HUECO * (cuentas.length - 1));
-  let x = 0, rects = "", etiquetas = "";
+  const rsB = porCuenta.hermetikproject;
+  const totalB = rsB.reduce((s, r) => s + r.vistas, 0);
+  const maximo = Math.max(...rsB.map((r) => r.vistas));
+  const ANCHO = 1000, ALTO = 300;
+  const paso = ANCHO / rsB.length;
+  let rects = "";
   const posiciones = [];
-  cuentas.forEach((c, ci) => {
-    const x0 = x;
-    for (const r of porCuenta[c]) {
-      const h = Math.max(1.5, (r.vistas / maximo) * ALTO);
-      rects += `<rect x="${(x + paso * 0.18).toFixed(2)}" y="${(ALTO - h).toFixed(2)}" width="${(paso * 0.64).toFixed(2)}" height="${h.toFixed(2)}"${r.vistas === maximo ? ' class="mejor"' : ""}/>`;
-      posiciones.push({ r, x: x + paso / 2, h });
-      x += paso;
-    }
-    etiquetas += `<span style="left:${((x0 / ANCHO) * 100).toFixed(2)}%">${D.cuentas[c].nombre}<i> · ${porCuenta[c].length === 1 ? "tráiler" : porCuenta[c].length + " reels"}</i></span>`;
-    if (ci < cuentas.length - 1) x += paso * HUECO;
+  rsB.forEach((r, i) => {
+    const x = i * paso, h = Math.max(1.5, (r.vistas / maximo) * ALTO);
+    rects += `<rect x="${(x + paso * 0.18).toFixed(2)}" y="${(ALTO - h).toFixed(2)}" width="${(paso * 0.64).toFixed(2)}" height="${h.toFixed(2)}"${r.vistas === maximo ? ' class="mejor"' : ""}/>`;
+    posiciones.push({ r, x: x + paso / 2, h });
   });
+  // la caída de marzo de 2025: el drop ya estaba vendido
+  const iDrop = rsB.findIndex((r) => r.fecha >= "2025-03");
+  const drop = iDrop > 0 ? `<div class="barras__drop" style="left:${((iDrop / rsB.length) * 100).toFixed(2)}%">
+      <span class="barras__drop-texto">Vendimos ya todo el drop</span>
+      <span class="nota">${fechaCorta(rsB[iDrop].fecha)} — ${fechaCorta(rsB[rsB.length - 1].fecha)}</span></div>` : "";
   const barras = $("#barras");
   barras.innerHTML = `
-    <svg viewBox="0 0 ${ANCHO} ${ALTO}" preserveAspectRatio="none" role="img"
-      aria-label="Vistas de cada uno de los ${D.todos.length} reels, de 0 a ${miles(maximo)}.">${rects}
-      <rect class="zona" x="0" y="0" width="${ANCHO}" height="${ALTO}"/></svg>
-    <div class="barras__etiquetas nota">${etiquetas}</div>
-    <div class="barras__pie"><span class="barras__total">${total.toLocaleString("es-ES").replace(/\./g, " ")}</span><span class="nota">vistas en los ${D.todos.length} reels de esta página</span></div>
+    <div class="barras__plot">
+      <svg viewBox="0 0 ${ANCHO} ${ALTO}" preserveAspectRatio="none" role="img"
+        aria-label="Vistas de cada uno de los ${rsB.length} reels de Hermetik, de 0 a ${miles(maximo)}. A partir de marzo de 2025 bajan porque el drop ya estaba vendido.">${rects}
+        <rect class="zona" x="0" y="0" width="${ANCHO}" height="${ALTO}"/></svg>
+      ${drop}
+    </div>
+    <div class="barras__etiquetas nota"><span style="left:0">Hermetik · ${fechaCorta(rsB[0].fecha)}</span><span style="left:100%;transform:translateX(-100%)">${fechaCorta(rsB[rsB.length - 1].fecha)}</span></div>
+    <div class="barras__pie"><span class="barras__total">${totalB.toLocaleString("es-ES").replace(/\./g, " ")}</span><span class="nota">vistas en los ${rsB.length} reels de Hermetik</span></div>
     <div class="globo"></div>`;
   const globo = $(".globo", barras), zona = $(".zona", barras), svgB = $("svg", barras);
   zona.addEventListener("pointermove", (e) => {
