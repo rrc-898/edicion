@@ -6,10 +6,6 @@ window.DATOS = {
    "nombre": "Hermetik",
    "tipo": "Marca de ropa"
   },
-  "punto8_data": {
-   "nombre": "punto8",
-   "tipo": "Canal propio de informática e IA"
-  },
   "xtra2upv": {
    "nombre": "Xtra2 UPV",
    "tipo": "Equipo de aeronáutica de la UPV"
@@ -113,50 +109,15 @@ window.DATOS = {
    "cuenta": "punto8_data",
    "codigo": "Dfb3IGjxE2m",
    "titulo": "El prompt para que la IA sea tu profe",
-   "detalle": "Píldora de estudio",
+   "detalle": "Motion graphics por código",
    "forma": "v",
-   "principal": true,
+   "extra": true,
+   "nombre_cuenta": "punto8",
    "vistas": 78200,
    "fecha": "2026-11-07",
    "duracion": 27.0,
    "video": "assets/video/punto8_data_Dfb3IGjxE2m.mp4",
    "poster": "assets/poster/punto8_data_Dfb3IGjxE2m.jpg"
-  },
-  {
-   "cuenta": "punto8_data",
-   "codigo": "DgE4LTnttOl",
-   "titulo": "GTA 6 en PC no existe",
-   "detalle": "Noticia de videojuegos",
-   "forma": "v",
-   "vistas": 1783,
-   "fecha": "2026-11-23",
-   "duracion": 57.7,
-   "video": "assets/video/punto8_data_DgE4LTnttOl.mp4",
-   "poster": "assets/poster/punto8_data_DgE4LTnttOl.jpg"
-  },
-  {
-   "cuenta": "punto8_data",
-   "codigo": "DgKP03Dt9Nf",
-   "titulo": "Cae el hombre de los chips",
-   "detalle": "Noticia de tecnología",
-   "forma": "v",
-   "vistas": 1393,
-   "fecha": "2026-11-25",
-   "duracion": 67.0,
-   "video": "assets/video/punto8_data_DgKP03Dt9Nf.mp4",
-   "poster": "assets/poster/punto8_data_DgKP03Dt9Nf.jpg"
-  },
-  {
-   "cuenta": "punto8_data",
-   "codigo": "DgAwMIDRoDU",
-   "titulo": "Anthropic sale a bolsa",
-   "detalle": "Noticia de tecnología",
-   "forma": "v",
-   "vistas": 1346,
-   "fecha": "2026-11-21",
-   "duracion": 55.6,
-   "video": "assets/video/punto8_data_DgAwMIDRoDU.mp4",
-   "poster": "assets/poster/punto8_data_DgAwMIDRoDU.jpg"
   },
   {
    "cuenta": "xtra2upv",
@@ -340,150 +301,6 @@ window.DATOS = {
    "codigo": "DYQB9OQNEZ_",
    "vistas": 26300,
    "fecha": "2026-05-12"
-  },
-  {
-   "cuenta": "punto8_data",
-   "codigo": "DgPghxStMbG",
-   "vistas": 724,
-   "fecha": "2026-11-27"
-  },
-  {
-   "cuenta": "punto8_data",
-   "codigo": "DgMwnWZxOGM",
-   "vistas": 1372,
-   "fecha": "2026-11-26"
-  },
-  {
-   "cuenta": "punto8_data",
-   "codigo": "DgKP03Dt9Nf",
-   "vistas": 1393,
-   "fecha": "2026-11-25"
-  },
-  {
-   "cuenta": "punto8_data",
-   "codigo": "DgFhWnStKM-",
-   "vistas": 1380,
-   "fecha": "2026-11-23"
-  },
-  {
-   "cuenta": "punto8_data",
-   "codigo": "DgE4LTnttOl",
-   "vistas": 1783,
-   "fecha": "2026-11-23"
-  },
-  {
-   "cuenta": "punto8_data",
-   "codigo": "DgCfPLotJqr",
-   "vistas": 1475,
-   "fecha": "2026-11-22"
-  },
-  {
-   "cuenta": "punto8_data",
-   "codigo": "DgAwMIDRoDU",
-   "vistas": 1346,
-   "fecha": "2026-11-21"
-  },
-  {
-   "cuenta": "punto8_data",
-   "codigo": "DgAIsSlRERx",
-   "vistas": 304,
-   "fecha": "2026-11-21"
-  },
-  {
-   "cuenta": "punto8_data",
-   "codigo": "Df9aWjkR3Fd",
-   "vistas": 582,
-   "fecha": "2026-11-20"
-  },
-  {
-   "cuenta": "punto8_data",
-   "codigo": "Df6qChDNfYU",
-   "vistas": 241,
-   "fecha": "2026-11-19"
-  },
-  {
-   "cuenta": "punto8_data",
-   "codigo": "Df4E8pXNNYu",
-   "vistas": 2880,
-   "fecha": "2026-11-18"
-  },
-  {
-   "cuenta": "punto8_data",
-   "codigo": "Df1mjV1x_hI",
-   "vistas": 2505,
-   "fecha": "2026-11-17"
-  },
-  {
-   "cuenta": "punto8_data",
-   "codigo": "DfzIuQXxbpk",
-   "vistas": 1432,
-   "fecha": "2026-11-16"
-  },
-  {
-   "cuenta": "punto8_data",
-   "codigo": "DfrbMGCR439",
-   "vistas": 1500,
-   "fecha": "2026-11-13"
-  },
-  {
-   "cuenta": "punto8_data",
-   "codigo": "DfnUUjHx5DC",
-   "vistas": 1420,
-   "fecha": "2026-11-11"
-  },
-  {
-   "cuenta": "punto8_data",
-   "codigo": "Dfl1ZB8topq",
-   "vistas": 1966,
-   "fecha": "2026-11-11"
-  },
-  {
-   "cuenta": "punto8_data",
-   "codigo": "DfkfM2xRadu",
-   "vistas": 1362,
-   "fecha": "2026-11-10"
-  },
-  {
-   "cuenta": "punto8_data",
-   "codigo": "DfjYNcPtl7h",
-   "vistas": 1972,
-   "fecha": "2026-11-10"
-  },
-  {
-   "cuenta": "punto8_data",
-   "codigo": "DfhT-1aNno8",
-   "vistas": 1961,
-   "fecha": "2026-11-09"
-  },
-  {
-   "cuenta": "punto8_data",
-   "codigo": "DffkcMgxj_t",
-   "vistas": 1977,
-   "fecha": "2026-11-08"
-  },
-  {
-   "cuenta": "punto8_data",
-   "codigo": "Dfeni3otsLy",
-   "vistas": 1803,
-   "fecha": "2026-11-08"
-  },
-  {
-   "cuenta": "punto8_data",
-   "codigo": "Dfb3IGjxE2m",
-   "vistas": 78200,
-   "fecha": "2026-11-07"
-  },
-  {
-   "cuenta": "punto8_data",
-   "codigo": "DfZb8xIN2tj",
-   "vistas": 2273,
-   "fecha": "2026-11-06"
-  },
-  {
-   "cuenta": "punto8_data",
-   "codigo": "DfXYvnLNY-y",
-   "vistas": 2233,
-   "fecha": "2026-11-05"
   }
  ]
 };

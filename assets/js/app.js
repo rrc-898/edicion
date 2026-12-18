@@ -94,19 +94,6 @@
     return el;
   }));
 
-  /* punto8: hoja de storyboard */
-  $('[data-lista="punto8_data"]').append(...destacados("punto8_data").map((r, i) => {
-    const li = html(`<li class="vineta"><button type="button">
-      <span class="vineta__cab"><span>Esc. ${String(i + 1).padStart(2, "0")}</span><span>${mmss(r.duracion)}</span></span>
-      <span class="vineta__marco">${medio(r, "vineta__img")}${r.principal ? '<span class="vineta__sello">el más visto</span>' : ""}</span>
-      <span class="vineta__titulo">${r.titulo}</span>
-      <span class="vineta__notas"><span><b>${miles(r.vistas)}</b> vistas</span><span>${r.detalle}</span></span>
-    </button></li>`);
-    li.firstElementChild.setAttribute("aria-label", `Ver «${r.titulo}», punto8, ${miles(r.vistas)} vistas`);
-    li.firstElementChild.addEventListener("click", () => abrirVisor(r));
-    return li;
-  }));
-
   /* Xtra2: láminas */
   $('[data-lista="xtra2upv"]').append(...destacados("xtra2upv").map((r, i) => {
     const el = r.principal
@@ -130,8 +117,51 @@
     return el;
   }));
 
+  /* tarifas: ejemplo de motion graphics */
+  const ext = D.destacados.find((r) => r.extra);
+  if (ext) {
+    const el = html(`<button class="ejemplo__boton" type="button">
+      ${medio(ext, "ejemplo__img")}
+      <span class="ejemplo__texto">
+        <span class="nota">Ejemplo de motion graphics</span>
+        <span class="ejemplo__titulo">${ext.titulo}</span>
+        <span class="ejemplo__datos">${miles(ext.vistas)} vistas en ${ext.nombre_cuenta}, animado por código</span>
+        <span class="ejemplo__ver">Ver con sonido</span>
+      </span>
+    </button>`);
+    el.setAttribute("aria-label", `Ver «${ext.titulo}», ejemplo de motion graphics, ${miles(ext.vistas)} vistas`);
+    el.addEventListener("click", () => abrirVisor(ext));
+    $("#ejemplo-motion").append(el);
+  }
+
+  /* podrías ser tú: subida real de Hermetik, de diciembre de 2024 a febrero de 2025 */
+  (function subida(cont) {
+    const rs = porCuenta.hermetikproject.filter((r) => r.fecha < "2025-03");
+    const max = Math.max(...rs.map((r) => r.vistas));
+    const W = 1000, Hh = 400, paso = W / rs.length;
+    const y = (v) => Hh - (v / max) * Hh;
+    const mediana = (a) => { const b = [...a].sort((p, q) => p - q); return b[Math.floor(b.length / 2)]; };
+    let barras = "", puntos = [];
+    rs.forEach((r, i) => {
+      const h = Math.max(2, (r.vistas / max) * Hh);
+      barras += `<rect x="${(i * paso + paso * 0.2).toFixed(1)}" y="${(Hh - h).toFixed(1)}" width="${(paso * 0.6).toFixed(1)}" height="${h.toFixed(1)}"${r.vistas === max ? ' class="mejor"' : ""}/>`;
+      if (i >= 4) puntos.push(`${(i * paso + paso / 2).toFixed(1)},${y(mediana(rs.slice(i - 4, i + 1).map((x) => x.vistas))).toFixed(1)}`);
+    });
+    const ultMed = mediana(rs.slice(-5).map((x) => x.vistas));
+    const pct = (i) => (((i + 0.5) / rs.length) * 100).toFixed(2) + "%";
+    const imax = rs.findIndex((r) => r.vistas === max);
+    cont.innerHTML = `
+      <svg viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="none" role="img"
+        aria-label="Vistas de los ${rs.length} reels de Hermetik de diciembre de 2024 a febrero de 2025: los primeros rondan las 1.300 vistas y los de febrero pasan de 40.000.">
+        ${barras}<polyline class="tendencia" points="${puntos.join(" ")}"/></svg>
+      <span class="subida__etiqueta subida__etiqueta--ini" style="left:0;bottom:2%">${miles(rs[0].vistas)}</span>
+      <span class="subida__etiqueta subida__etiqueta--max" style="left:${pct(imax)};top:-6px">${miles(max)}</span>
+      <span class="subida__etiqueta subida__etiqueta--med" style="right:0;bottom:${((ultMed / max) * 100 + 9).toFixed(1)}%">mediana ${miles(ultMed)}</span>
+      <div class="subida__eje nota"><span>dic. 2024</span><span>feb. 2025</span></div>`;
+  })($("#subida"));
+
   /* reproducción: al pasar el ratón (escritorio) o al entrar en pantalla (móvil) */
-  const miniaturas = $$(".contacto-foto, .vineta button, .lamina");
+  const miniaturas = $$(".contacto-foto, .lamina, .ejemplo__boton");
   if (!quieto) {
     if (conHover) {
       miniaturas.forEach((m) => {
@@ -152,7 +182,7 @@
     visor.classList.toggle("visor--h", r.forma === "h");
     vv.poster = r.poster;
     vv.src = r.video;
-    $("#visor-cuenta").textContent = D.cuentas[r.cuenta].nombre;
+    $("#visor-cuenta").textContent = D.cuentas[r.cuenta]?.nombre || r.nombre_cuenta;
     $("#visor-titulo").textContent = r.titulo;
     $("#visor-datos").textContent = `${miles(r.vistas)} vistas · ${fechaLarga(r.fecha)}`;
     $("#visor-enlace").href = urlReel(r);
@@ -285,6 +315,13 @@
     $$(".circulo path").forEach((p) => {
       const l = p.getTotalLength();
       gsap.fromTo(p, { strokeDasharray: l, strokeDashoffset: l }, { strokeDashoffset: 0, duration: 1.1, ease: "power2.inOut", scrollTrigger: { trigger: p.closest(".contacto-foto"), start: "top 70%" } });
+    });
+
+    /* podrías ser tú: barras y tendencia al aparecer */
+    gsap.from("#subida rect", { scaleY: 0, transformOrigin: "50% 100%", duration: 0.8, ease: "power3.out", stagger: 0.03, scrollTrigger: { trigger: "#subida", start: "top 75%" } });
+    $$("#subida .tendencia").forEach((p) => {
+      const l = p.getTotalLength();
+      gsap.fromTo(p, { strokeDasharray: l, strokeDashoffset: l }, { strokeDashoffset: 0, duration: 1.6, delay: 0.5, ease: "power2.inOut", scrollTrigger: { trigger: "#subida", start: "top 75%" } });
     });
 
     /* el código de resultados crece barra a barra */

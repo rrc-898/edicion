@@ -21,7 +21,6 @@ def fecha(codigo):  # fecha de publicación a partir del código del reel
 
 CUENTAS = {
     "hermetikproject": {"nombre": "Hermetik", "tipo": "Marca de ropa"},
-    "punto8_data": {"nombre": "punto8", "tipo": "Canal propio de informática e IA"},
     "xtra2upv": {"nombre": "Xtra2 UPV", "tipo": "Equipo de aeronáutica de la UPV"},
 }
 
@@ -43,7 +42,8 @@ def mio(cuenta, codigo):  # solo cuentan las cuentas de CUENTAS (LOW KOST quedó
 filas = list(csv.DictReader(open(RAIZ / "tools/reels.tsv"), delimiter="\t"))
 todos = [{"cuenta": f["cuenta"], "codigo": f["codigo"], "vistas": int(f["vistas"]), "fecha": fecha(f["codigo"])}
          for f in filas if mio(f["cuenta"], f["codigo"])]
-vistas = {r["codigo"]: r for r in todos}
+# los destacados pueden ser de fuera de CUENTAS (el ejemplo de motion graphics de punto8)
+vistas = {f["codigo"]: {"vistas": int(f["vistas"]), "fecha": fecha(f["codigo"])} for f in filas}
 destacados = []
 for d in DESTACADOS:
     archivo = d["cuenta"].lstrip("_") + "_" + d["codigo"]

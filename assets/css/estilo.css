@@ -205,29 +205,9 @@ button { font: inherit; color: inherit; }
 .circulo { position: absolute; left: -7%; top: -5%; width: 114%; height: 110%; pointer-events: none; overflow: visible; color: var(--bermellon); z-index: 2; }
 .circulo path { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 
-/* punto8: hoja de storyboard sobre papel */
-.cliente--punto8 { background: var(--hueso); color: var(--tinta); grid-template-columns: minmax(0, 1fr); border-bottom: 1px solid var(--tinta); }
-.cliente--punto8 .cliente__cuerpo, .cliente--xtra2 .cliente__cuerpo { grid-column: 1; }
-.cliente--punto8 .cliente__nombre { text-transform: none; }
-.punto8__texto { max-width: 58ch; font-size: clamp(17px, 1.4vw, 21px); line-height: 1.4; margin-bottom: clamp(32px, 4vw, 56px); }
-.storyboard { border: 2px solid var(--tinta); padding: 0 clamp(14px, 2vw, 28px) clamp(18px, 2vw, 28px); }
-.storyboard__cab { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0 11px; border-bottom: 1px solid var(--tinta); margin-bottom: clamp(18px, 2vw, 28px); }
-.vinetas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(16px, 2vw, 32px); }
-.vineta button { width: 100%; display: flex; flex-direction: column; padding: 0; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; }
-.vineta__cab { display: flex; justify-content: space-between; font: 400 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; padding-bottom: 8px; }
-.vineta__marco { position: relative; display: block; border: 2px solid var(--tinta); }
-.vineta__img { position: relative; display: block; aspect-ratio: 9 / 16; overflow: hidden; background: var(--tinta); }
-.vineta__img img, .vineta__img video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.vineta__img video { opacity: 0; transition: opacity .3s; }
-.vineta__img video.activo { opacity: 1; }
-.vineta__sello { position: absolute; left: 10px; bottom: 14px; z-index: 2; padding: 7px 10px 6px; border: 2px solid var(--bermellon-texto); color: var(--bermellon-texto); background: rgba(238,236,231,.94); font: 400 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; transform: rotate(-5deg); }
-.vineta__titulo { font: 400 clamp(21px, 1.9vw, 30px)/1.05 var(--poetica); margin-top: 14px; min-height: 2.1em; }
-.vineta__notas { display: block; margin-top: 8px; }
-.vineta__notas span { display: block; padding: 7px 0 6px; border-bottom: 1px solid rgba(20,20,20,.35); font: 400 11px/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
-.vineta__notas b { font: 500 22px/1 var(--texto); letter-spacing: -.03em; text-transform: none; margin-right: 6px; }
-.vineta button:hover .vineta__marco, .vineta button:focus-visible .vineta__marco { border-color: var(--bermellon); }
 
 /* Xtra2: láminas técnicas en tinta cobalto */
+.cliente--xtra2 .cliente__cuerpo { grid-column: 1; }
 .cliente--xtra2 { background: var(--papel); color: var(--cobalto); grid-template-columns: minmax(0, 1fr); }
 .cliente--xtra2 .cliente__cuerpo { background-image: linear-gradient(rgba(33,73,216,.09) 1px, transparent 1px), linear-gradient(90deg, rgba(33,73,216,.09) 1px, transparent 1px); background-size: 40px 40px; }
 .laminas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 2.4vw, 36px) clamp(16px, 2vw, 28px); }
@@ -390,8 +370,6 @@ button { font: inherit; color: inherit; }
   .cliente__datos div { text-align: left; }
   .contactos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .contacto-foto { padding: 10px 10px 12px; }
-  .vinetas { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 30px; }
-  .storyboard__cab span:last-child { display: none; }
   .laminas { grid-template-columns: 1fr 1fr; }
   .lamina--principal { grid-template-columns: 1fr; }
   .documental { grid-template-columns: 1fr; }
@@ -455,7 +433,6 @@ button { font: inherit; color: inherit; }
   .cuido__lista li, .cuido__lista li + li { padding: 20px 18px 20px 0; border-left: 0; border-bottom: 1px solid rgba(20,20,20,.45); }
 }
 @media (max-width: 720px) { .cuido__lista { grid-template-columns: 1fr; } }
-.cliente--punto8 .cliente__poetico { margin-top: .55em; }
 
 /* foco visible también sobre fondos oscuros o de color */
 .cliente--hermetik :focus-visible, .contacto :focus-visible, .metodo :focus-visible, .visor :focus-visible { outline-color: var(--sol); }
@@ -479,3 +456,61 @@ button { font: inherit; color: inherit; }
   .portada__acciones { grid-column: 1 / 8; grid-row: 3; padding-left: 0; margin-top: 22px; }
   .portada__codigo { display: none; }
 }
+
+/* ---------- PODRÍAS SER TÚ ---------- */
+.podrias { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 18px; row-gap: 36px; border-top: 2px solid var(--tinta); }
+.podrias .titulo-poetico { grid-column: 1 / 9; }
+.podrias__texto { grid-column: 9 / 13; align-self: end; max-width: 30ch; font-size: clamp(18px, 1.5vw, 23px); line-height: 1.3; }
+.subida { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) clamp(150px, 15vw, 230px); column-gap: clamp(20px, 3vw, 48px); align-items: end; margin-top: 20px; }
+.subida__grafica { position: relative; height: clamp(260px, 26.6vw, 409px); border-bottom: 2px solid var(--tinta); }
+.subida__grafica svg { width: 100%; height: 100%; overflow: visible; display: block; }
+.subida__grafica rect { fill: var(--tinta); }
+.subida__grafica rect.mejor { fill: var(--bermellon); }
+.tendencia { fill: none; stroke: var(--bermellon); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.subida__etiqueta { position: absolute; transform: translateX(-50%); font: 500 15px/1 var(--texto); letter-spacing: -.02em; white-space: nowrap; background: var(--papel); padding: 3px 5px; }
+.subida__etiqueta--max { transform: translate(-50%, -100%); color: var(--bermellon-texto); }
+.subida__etiqueta--med { transform: none; color: var(--bermellon-texto); font-family: var(--mono); font-size: 11px; letter-spacing: .04em; text-transform: uppercase; }
+.subida__eje { position: absolute; left: 0; right: 0; top: calc(100% + 10px); display: flex; justify-content: space-between; }
+.subida__hueco { aspect-ratio: 9 / 16; border: 2px dashed var(--tinta); display: flex; flex-direction: column; justify-content: space-between; padding: 14px; text-align: center; background: repeating-linear-gradient(135deg, transparent 0 14px, rgba(20,20,20,.05) 14px 15px); }
+.subida__tu { font: 400 clamp(30px, 3vw, 46px)/.95 var(--poetica); }
+.podrias__accion { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 28px; margin-top: 42px; }
+
+/* ---------- CRÉDITOS ---------- */
+.creditos { background: var(--tinta); color: var(--hueso); text-align: center; }
+.creditos__nota { opacity: .7; }
+.creditos .titulo-poetico { margin: 18px auto 0; max-width: 12ch; }
+.creditos__lista { margin: clamp(56px, 7vw, 110px) auto 0; max-width: 1100px; }
+.creditos__lista li { display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(24px, 4vw, 64px); align-items: baseline; padding: clamp(16px, 2vw, 26px) 0; }
+.creditos__que { text-align: right; font-size: clamp(16px, 1.3vw, 20px); line-height: 1.25; color: rgba(238,236,231,.78); }
+.creditos__que i { display: block; margin-top: 6px; font: 400 11px/1 var(--mono); font-style: normal; letter-spacing: .08em; text-transform: uppercase; color: rgba(238,236,231,.55); }
+.creditos__quien { text-align: left; font: 400 clamp(40px, 5.6vw, 92px)/.9 var(--bloque); text-transform: uppercase; letter-spacing: -.01em; }
+.creditos__quien em { display: block; margin-top: 8px; font: 400 clamp(20px, 1.8vw, 28px)/1 var(--poetica); font-style: normal; text-transform: none; color: var(--bermellon); letter-spacing: 0; }
+.creditos :focus-visible { outline-color: var(--sol); }
+
+/* ---------- TARIFAS: ejemplo de motion graphics ---------- */
+.ejemplo { margin-top: 40px; }
+.ejemplo__boton { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 20px; align-items: center; width: 100%; padding: 14px; border: 2px solid var(--tinta); background: var(--hueso); color: var(--tinta); text-align: left; cursor: pointer; font: inherit; transition: border-color .2s; }
+.ejemplo__boton:hover { border-color: var(--bermellon); }
+.ejemplo__img { position: relative; display: block; aspect-ratio: 9 / 16; overflow: hidden; background: var(--tinta); }
+.ejemplo__img img, .ejemplo__img video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ejemplo__img video { opacity: 0; transition: opacity .3s; }
+.ejemplo__img video.activo { opacity: 1; }
+.ejemplo__texto { display: flex; flex-direction: column; gap: 8px; }
+.ejemplo__titulo { font: 400 clamp(22px, 2vw, 30px)/1.05 var(--poetica); }
+.ejemplo__datos { font-size: 15px; color: #3a3a3a; }
+.ejemplo__ver { align-self: flex-start; margin-top: 6px; font: 500 15px/1 var(--texto); padding-bottom: 3px; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; }
+
+@media (max-width: 720px) {
+  .podrias { display: flex; flex-direction: column; align-items: stretch; }
+  .subida { grid-template-columns: minmax(0, 1fr) 96px; column-gap: 14px; }
+  .subida__grafica { height: 171px; }
+  .subida__hueco { padding: 8px; }
+  .subida__tu { font-size: 22px; }
+  .subida__hueco .nota { font-size: 9px; }
+  .subida__etiqueta--med { display: none; }
+  .podrias__accion { margin-top: 36px; }
+  .creditos__lista li { grid-template-columns: 1fr; row-gap: 8px; text-align: center; }
+  .creditos__que, .creditos__quien { text-align: center; }
+  .creditos__que { order: 2; }
+}
+.subida__etiqueta--ini { transform: translateY(-4px); padding-left: 0; }

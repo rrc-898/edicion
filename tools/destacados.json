@@ -52,30 +52,10 @@
   "cuenta": "punto8_data",
   "codigo": "Dfb3IGjxE2m",
   "titulo": "El prompt para que la IA sea tu profe",
-  "detalle": "Píldora de estudio",
+  "detalle": "Motion graphics por código",
   "forma": "v",
-  "principal": true
- },
- {
-  "cuenta": "punto8_data",
-  "codigo": "DgE4LTnttOl",
-  "titulo": "GTA 6 en PC no existe",
-  "detalle": "Noticia de videojuegos",
-  "forma": "v"
- },
- {
-  "cuenta": "punto8_data",
-  "codigo": "DgKP03Dt9Nf",
-  "titulo": "Cae el hombre de los chips",
-  "detalle": "Noticia de tecnología",
-  "forma": "v"
- },
- {
-  "cuenta": "punto8_data",
-  "codigo": "DgAwMIDRoDU",
-  "titulo": "Anthropic sale a bolsa",
-  "detalle": "Noticia de tecnología",
-  "forma": "v"
+  "extra": true,
+  "nombre_cuenta": "punto8"
  },
  {
   "cuenta": "xtra2upv",
