@@ -1,12 +1,12 @@
 # rrc™ · edición de reels
 
-Portfolio of my short-form video editing work (Hermetik, punto8, Xtra2 UPV): reels, real view counts, workflow and 2027 rates. Plain HTML/CSS/JS, no build step, served by GitHub Pages.
+Portfolio of my short-form video editing work (Hermetik, Xtra2 UPV, LOW KOST and two lifestyle personal brands): reels, real view counts, workflow and 2027 rates. Plain HTML/CSS/JS, no build step, served by GitHub Pages.
 
 ---
 
 Portfolio de edición de reels. HTML, CSS y JS sin paso de compilación.
 
-- `index.html`: portada, trabajo (Hermetik, punto8, Xtra2 y el documental), resultados, conóceme, cómo trabajo, tarifas y contacto.
+- `index.html`: portada, trabajo (Hermetik y Xtra2 con el documental), resultados, podrías ser tú (subida real de Hermetik), créditos, conóceme, cómo trabajo, tarifas (con el ejemplo de motion graphics de punto8) y contacto.
 - `assets/js/datos.js`: **generado** por `tools/datos.py` a partir de `tools/reels.tsv` (vistas de cada reel, leídas de Instagram) y de `tools/destacados.json` (los reels del escaparate).
 - `assets/video`, `assets/poster`: reels recodificados para web (H.264, 720 de ancho en vertical, 1280×720 el tráiler).
 - `assets/vendor`: GSAP 3.15 (con ScrollTrigger y SplitText) y Lenis 1.3, copiados de npm.
