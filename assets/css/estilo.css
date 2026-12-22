@@ -280,7 +280,7 @@ button { font: inherit; color: inherit; }
 .metodo__cierre { margin-top: clamp(56px, 7vw, 96px); font: 400 clamp(28px, 3vw, 50px)/1.05 var(--poetica); max-width: 22ch; }
 
 /* ---------- TARIFAS ---------- */
-.tarifas__titulo { font: 400 clamp(110px, 29.4vw, 560px)/.78 var(--bloque); text-transform: uppercase; letter-spacing: -.015em; white-space: nowrap; margin-left: -.03em; }
+.tarifas__titulo { font: 400 clamp(84px, 16vw, 300px)/.8 var(--bloque); text-transform: uppercase; letter-spacing: -.015em; white-space: nowrap; margin-left: -.03em; }
 
 /* ---------- CONTACTO ---------- */
 .contacto { position: relative; background: var(--tinta); color: var(--hueso); padding: clamp(96px, 12vw, 180px) var(--m) 36px; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 40px; align-items: end; }
@@ -466,10 +466,10 @@ button { font: inherit; color: inherit; }
 .creditos :focus-visible { outline-color: var(--sol); }
 
 /* ---------- TARIFAS: tres planes ---------- */
-.planes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); align-items: end; margin-top: clamp(48px, 6vw, 96px); }
+.planes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); align-items: stretch; margin-top: clamp(48px, 6vw, 96px); }
 .plan { position: relative; display: flex; flex-direction: column; padding: clamp(24px, 2.4vw, 36px); border: 2px solid var(--tinta); background: var(--papel); }
 .plan--basico { border-width: 1px; }
-.plan--constante { background: var(--bermellon); padding-top: clamp(40px, 4vw, 64px); padding-bottom: clamp(36px, 3.4vw, 52px); box-shadow: 10px 10px 0 var(--tinta); z-index: 1; }
+.plan--constante { background: var(--bermellon); box-shadow: 10px 10px 0 var(--tinta); z-index: 1; }
 .plan--estudio { background: var(--hueso); }
 .plan__sello { position: absolute; top: -22px; left: 50%; transform: translateX(-50%) rotate(-3deg); padding: 8px 18px 6px; background: var(--tinta); color: var(--hueso); font: 400 24px/1 var(--poetica); white-space: nowrap; }
 .plan__nombre { font: 400 clamp(36px, 3.4vw, 56px)/1 var(--poetica); }
