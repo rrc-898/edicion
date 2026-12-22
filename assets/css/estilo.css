@@ -281,21 +281,6 @@ button { font: inherit; color: inherit; }
 
 /* ---------- TARIFAS ---------- */
 .tarifas__titulo { font: 400 clamp(110px, 29.4vw, 560px)/.78 var(--bloque); text-transform: uppercase; letter-spacing: -.015em; white-space: nowrap; margin-left: -.03em; }
-.carta { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(32px, 6vw, 112px); margin-top: clamp(48px, 6vw, 96px); }
-.carta__grupo h3 { font: 400 clamp(32px, 3vw, 50px)/1 var(--poetica); padding-bottom: 16px; border-bottom: 2px solid var(--tinta); }
-.carta__grupo h3 span { display: block; margin-top: 10px; font: 400 11px/1.3 var(--mono); font-style: normal; letter-spacing: .06em; text-transform: uppercase; }
-.carta__extras { margin-top: 64px; }
-.carta__lista li { position: relative; padding: 18px 0 16px; border-bottom: 1px solid rgba(20,20,20,.3); }
-.carta__lista--corta li { padding: 12px 0 10px; }
-.carta__linea { display: flex; align-items: baseline; gap: 10px; }
-.carta__nombre { font: 500 clamp(18px, 1.5vw, 22px)/1.2 var(--texto); letter-spacing: -.01em; }
-.carta__puntos { flex: 1; border-bottom: 1px dotted var(--tinta); transform: translateY(-5px); min-width: 20px; }
-.carta__precio { font: 400 clamp(32px, 3vw, 50px)/1 var(--bloque); white-space: nowrap; }
-.carta__lista--corta .carta__precio { font-size: clamp(22px, 2vw, 30px); }
-.carta__lista p { margin-top: 6px; font-size: 15px; max-width: 46ch; color: #3a3a3a; }
-.carta__lista i { font-style: normal; font-family: var(--mono); font-size: 11px; letter-spacing: .04em; text-transform: uppercase; }
-.recomendado .carta__precio { color: var(--bermellon); }
-.sello { position: absolute; right: 0; top: -12px; font: 400 22px/1 var(--poetica); color: var(--bermellon-texto); transform: rotate(-4deg); }
 
 /* ---------- CONTACTO ---------- */
 .contacto { position: relative; background: var(--tinta); color: var(--hueso); padding: clamp(96px, 12vw, 180px) var(--m) 36px; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 40px; align-items: end; }
@@ -373,7 +358,6 @@ button { font: inherit; color: inherit; }
   .resultados__cifras { grid-template-columns: 1fr 1fr; }
   .metodo__trama { inset: 0 0 auto 0; height: 55%; opacity: .55; }
   .pasos { grid-template-columns: 1fr; }
-  .carta { grid-template-columns: 1fr; row-gap: 64px; }
   .contacto { grid-template-columns: 1fr; }
   .contacto__vias { grid-column: 1; margin-top: 28px; min-width: 0; }
   .visor__caja { grid-template-columns: 1fr; }
@@ -480,6 +464,49 @@ button { font: inherit; color: inherit; }
 .creditos__quien { text-align: left; font: 400 clamp(40px, 5.6vw, 92px)/.9 var(--bloque); text-transform: uppercase; letter-spacing: -.01em; }
 .creditos__quien em { display: block; margin-top: 8px; font: 400 clamp(20px, 1.8vw, 28px)/1 var(--poetica); font-style: normal; text-transform: none; color: var(--bermellon); letter-spacing: 0; }
 .creditos :focus-visible { outline-color: var(--sol); }
+
+/* ---------- TARIFAS: tres planes ---------- */
+.planes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); align-items: end; margin-top: clamp(48px, 6vw, 96px); }
+.plan { position: relative; display: flex; flex-direction: column; padding: clamp(24px, 2.4vw, 36px); border: 2px solid var(--tinta); background: var(--papel); }
+.plan--basico { border-width: 1px; }
+.plan--constante { background: var(--bermellon); padding-top: clamp(40px, 4vw, 64px); padding-bottom: clamp(36px, 3.4vw, 52px); box-shadow: 10px 10px 0 var(--tinta); z-index: 1; }
+.plan--estudio { background: var(--hueso); }
+.plan__sello { position: absolute; top: -22px; left: 50%; transform: translateX(-50%) rotate(-3deg); padding: 8px 18px 6px; background: var(--tinta); color: var(--hueso); font: 400 24px/1 var(--poetica); white-space: nowrap; }
+.plan__nombre { font: 400 clamp(36px, 3.4vw, 56px)/1 var(--poetica); }
+.plan--constante .plan__nombre { font-size: clamp(44px, 4.2vw, 70px); }
+.plan__para { margin-top: 8px; font-size: 15px; }
+.plan__reels { margin-top: 28px; padding-top: 14px; border-top: 2px solid var(--tinta); font: 500 clamp(18px, 1.5vw, 22px)/1.2 var(--texto); }
+.plan__precio { display: flex; align-items: baseline; gap: 10px; margin-top: 10px; font: 400 clamp(56px, 5.4vw, 92px)/.9 var(--bloque); white-space: nowrap; }
+.plan--constante .plan__precio { font-size: clamp(68px, 6.6vw, 116px); }
+.plan__precio span { font: 400 15px/1 var(--mono); letter-spacing: .04em; }
+.plan__unidad { margin-top: 10px; font: 400 12px/1.4 var(--mono); letter-spacing: .03em; }
+.plan__lista { margin: 22px 0 28px; flex: 1; }
+.plan__lista li { padding: 9px 0 8px; border-bottom: 1px solid rgba(20,20,20,.25); font-size: 15px; }
+.plan--constante .plan__lista li { border-bottom-color: rgba(20,20,20,.4); }
+.plan__boton { align-self: flex-start; padding: 15px 24px 14px; border: 2px solid var(--tinta); border-radius: 999px; font: 500 16px/1 var(--texto); text-decoration: none; color: var(--tinta); }
+.plan__boton:hover { background: var(--tinta); color: var(--hueso); }
+.plan--constante .plan__boton { background: var(--tinta); color: var(--hueso); }
+.plan--constante .plan__boton:hover { background: var(--hueso); color: var(--tinta); }
+.planes__bajo { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); align-items: start; margin-top: clamp(40px, 4vw, 64px); }
+.planes__pie { grid-column: 1 / 3; font-size: 16px; max-width: 52ch; }
+.planes__bajo .ejemplo { grid-column: 3; margin-top: 0; }
+.planes__pie a { color: inherit; text-underline-offset: 3px; }
+.planes__bajo .ejemplo__boton { grid-template-columns: 72px minmax(0, 1fr); gap: 14px; padding: 10px; }
+.planes__bajo .ejemplo__titulo { font-size: clamp(19px, 1.5vw, 23px); }
+.planes__bajo .ejemplo__datos { font-size: 13px; }
+@media (max-width: 1100px) {
+  .planes { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; row-gap: 48px; }
+  .plan--constante { order: -1; grid-column: 1 / -1; }
+  .planes__bajo { grid-template-columns: 1fr 1fr; }
+  .planes__pie { grid-column: 1; }
+  .planes__bajo .ejemplo { grid-column: 2; }
+}
+@media (max-width: 720px) {
+  .planes { grid-template-columns: 1fr; }
+  .plan--constante { box-shadow: 6px 6px 0 var(--tinta); }
+  .planes__bajo { grid-template-columns: 1fr; row-gap: 24px; }
+  .planes__bajo .ejemplo { grid-column: 1; }
+}
 
 /* ---------- TARIFAS: ejemplo de motion graphics ---------- */
 .ejemplo { margin-top: 40px; }

@@ -122,7 +122,7 @@
     const el = html(`<button class="ejemplo__boton" type="button">
       ${medio(ext, "ejemplo__img")}
       <span class="ejemplo__texto">
-        <span class="nota">Ejemplo de motion graphics</span>
+        <span class="nota">Así es la animación del plan Estudio</span>
         <span class="ejemplo__titulo">${ext.titulo}</span>
         <span class="ejemplo__datos">${miles(ext.vistas)} vistas en ${ext.nombre_cuenta}, animado por código</span>
         <span class="ejemplo__ver">Ver con sonido</span>
