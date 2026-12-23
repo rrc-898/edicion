@@ -78,7 +78,7 @@ button { font: inherit; color: inherit; }
   color: #fff; mix-blend-mode: difference;
   font-size: 16px;
 }
-.cabeza--lisa { mix-blend-mode: normal; color: var(--hueso); background: var(--cobalto); }
+.cabeza--lisa { mix-blend-mode: normal; color: #fff; background: linear-gradient(180deg, rgba(24,62,186,.92) 30%, rgba(24,62,186,0)); }
 .cabeza a { text-decoration: none; }
 .cabeza__marca { font: 700 27px/1 var(--texto); letter-spacing: -.03em; }
 .cabeza__marca span { font-size: .5em; vertical-align: super; }
@@ -271,18 +271,20 @@ button { font: inherit; color: inherit; }
 /* ---------- MÉTODO ---------- */
 .metodo { position: relative; background: var(--cobalto); color: var(--hueso); overflow: hidden; }
 .metodo__contenido { position: relative; }
-.metodo__trama { position: absolute; inset: 0 0 auto 42%; height: clamp(300px, 29vw, 540px); background: url("../img/cielo.png") center / cover no-repeat; mix-blend-mode: screen; opacity: .75;
-  -webkit-mask-image: linear-gradient(180deg, #000 45%, transparent), linear-gradient(90deg, transparent, #000 40%); -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(180deg, #000 45%, transparent), linear-gradient(90deg, transparent, #000 40%); mask-composite: intersect; }
-.metodo .titulo-poetico { font-size: clamp(46px, 7vw, 124px); }
-.datos { margin-top: clamp(44px, 5vw, 84px); border-bottom: 2px solid var(--hueso); }
-.datos li { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 18px; align-items: center; border-top: 2px solid var(--hueso); padding: clamp(18px, 1.5vw, 26px) 0; }
-.datos h3 { grid-column: 1 / 8; font: 400 clamp(84px, 9.6vw, 170px)/1.08 var(--bloque); text-transform: uppercase; letter-spacing: -.01em; white-space: nowrap; color: var(--sol); }
-.datos p { grid-column: 8 / 13; max-width: 32ch; font-size: clamp(18px, 1.5vw, 24px); line-height: 1.35; }
-.datos strong { display: block; margin-bottom: 6px; font-weight: 500; font-size: 1.2em; line-height: 1.15; letter-spacing: -.02em; }
-.metodo__accion { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px; margin-top: clamp(32px, 3.4vw, 52px); }
-.metodo__accion .boton { background: var(--sol); color: var(--tinta); font-size: 18px; padding: 19px 30px 18px; }
-.metodo__accion .boton:hover { background: var(--hueso); }
+/* cielo real (vuelo de Xtra2) que se funde en azul liso donde van los datos */
+.metodo__trama { position: absolute; inset: 0 0 auto; aspect-ratio: 1908 / 1080; max-height: 82%; width: 100%; background: url("../img/cielo.jpg") 50% 0 / cover no-repeat;
+  -webkit-mask-image: linear-gradient(180deg, #000 52%, transparent 96%); mask-image: linear-gradient(180deg, #000 52%, transparent 96%); }
+.metodo::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .3; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.metodo .titulo-poetico { color: #fff; font-size: clamp(46px, 7.1vw, 136px); }
+.datos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(24px, 4vw, 72px); margin-top: clamp(180px, 21vw, 400px); color: #fff; }
+.datos h3 { display: flex; align-items: baseline; gap: .22em; font: 400 clamp(40px, 4.6vw, 84px)/1 var(--poetica); white-space: nowrap; }
+.datos b { font: 400 clamp(130px, 15.5vw, 290px)/.98 var(--bloque); letter-spacing: -.02em; }
+.datos p { margin-top: 18px; max-width: 34ch; font-size: clamp(16px, 1.25vw, 20px); line-height: 1.4; }
+.datos strong { display: block; margin-bottom: 6px; font-weight: 700; font-size: 1.15em; line-height: 1.2; letter-spacing: -.02em; }
+.metodo__accion { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px; margin-top: clamp(40px, 4.4vw, 72px); color: #fff; }
+.metodo__accion .boton { background: #fff; color: var(--cobalto); font-size: 18px; padding: 19px 30px 18px; }
+.metodo__accion .boton:hover { background: var(--tinta); color: #fff; }
 .planes__pago { display: block; margin-top: 12px; }
 
 /* ---------- TARIFAS ---------- */
@@ -533,7 +535,7 @@ button { font: inherit; color: inherit; }
 }
 @media (max-width: 860px) { .conoceme .ficha { max-width: 560px; } }
 @media (max-width: 720px) {
-  .metodo__trama { left: 0; height: 230px; opacity: .35; }
-  .datos li { display: block; }
-  .datos p { margin-top: 12px; }
+  .metodo__trama { aspect-ratio: auto; height: 520px; background-position: 40% 0; }
+  .datos { grid-template-columns: 1fr; row-gap: 44px; margin-top: 210px; }
+  .datos p { margin-top: 10px; }
 }

@@ -244,7 +244,7 @@
   }
   const progreso = () => { const max = document.documentElement.scrollHeight - innerHeight; return max > 0 ? Math.min(1, scrollY / max) : 0; };
 
-  /* sobre «cómo trabajo» el menú lleva fondo liso: encima de la nube no se leía */
+  /* sobre «cómo trabajo» el menú va en blanco con un velo azul: encima de las nubes no se leía */
   const cabeza = $(".cabeza"), metodo = $("#metodo");
   const fondoMenu = () => { const r = metodo.getBoundingClientRect(); cabeza.classList.toggle("cabeza--lisa", r.top <= 0 && r.bottom >= cabeza.offsetHeight); };
   addEventListener("scroll", fondoMenu, { passive: true });
@@ -289,7 +289,6 @@
     gsap.fromTo(".cliente__lomo", { yPercent: 8 }, { yPercent: -8, ease: "none", scrollTrigger: scrub(".cliente--hermetik", "top bottom") });
     gsap.fromTo(".tarifas__titulo", { xPercent: 4 }, { xPercent: -4, ease: "none", scrollTrigger: scrub(".tarifas", "top bottom", "top top") });
     gsap.fromTo(".contacto__eco", { yPercent: -10 }, { yPercent: 12, ease: "none", scrollTrigger: scrub(".contacto", "top bottom", "bottom bottom") });
-    gsap.fromTo(".metodo__trama", { backgroundPositionY: "20%" }, { backgroundPositionY: "80%", ease: "none", scrollTrigger: scrub(".metodo", "top bottom") });
 
     /* el círculo rojo se dibuja cuando aparece la hoja de contactos */
     $$(".circulo path").forEach((p) => {
