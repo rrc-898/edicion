@@ -78,6 +78,7 @@ button { font: inherit; color: inherit; }
   color: #fff; mix-blend-mode: difference;
   font-size: 16px;
 }
+.cabeza--lisa { mix-blend-mode: normal; color: var(--hueso); background: var(--cobalto); }
 .cabeza a { text-decoration: none; }
 .cabeza__marca { font: 700 27px/1 var(--texto); letter-spacing: -.03em; }
 .cabeza__marca span { font-size: .5em; vertical-align: super; }
@@ -269,15 +270,20 @@ button { font: inherit; color: inherit; }
 
 /* ---------- MÉTODO ---------- */
 .metodo { position: relative; background: var(--cobalto); color: var(--hueso); overflow: hidden; }
-.metodo__trama { position: absolute; inset: 0 0 0 40%; background: url("../img/cielo.png") center / cover no-repeat; mix-blend-mode: screen; opacity: .85; }
 .metodo__contenido { position: relative; }
-.metodo .titulo-poetico { max-width: 9ch; }
-.pasos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 18px; margin-top: clamp(56px, 7vw, 110px); counter-reset: paso; }
-.pasos li { counter-increment: paso; border-top: 1px solid var(--hueso); padding-top: 14px; }
-.pasos li::before { content: counter(paso, decimal-leading-zero); display: block; font: 400 11px/1 var(--mono); letter-spacing: .08em; margin-bottom: 40px; }
-.pasos h3 { font: 500 clamp(20px, 1.7vw, 26px)/1.1 var(--texto); letter-spacing: -.02em; margin-bottom: 10px; }
-.pasos p { max-width: 28ch; font-size: 16px; }
-.metodo__cierre { margin-top: clamp(56px, 7vw, 96px); font: 400 clamp(28px, 3vw, 50px)/1.05 var(--poetica); max-width: 22ch; }
+.metodo__trama { position: absolute; inset: 0 0 auto 42%; height: clamp(300px, 29vw, 540px); background: url("../img/cielo.png") center / cover no-repeat; mix-blend-mode: screen; opacity: .75;
+  -webkit-mask-image: linear-gradient(180deg, #000 45%, transparent), linear-gradient(90deg, transparent, #000 40%); -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(180deg, #000 45%, transparent), linear-gradient(90deg, transparent, #000 40%); mask-composite: intersect; }
+.metodo .titulo-poetico { font-size: clamp(46px, 7vw, 124px); }
+.datos { margin-top: clamp(44px, 5vw, 84px); border-bottom: 2px solid var(--hueso); }
+.datos li { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 18px; align-items: center; border-top: 2px solid var(--hueso); padding: clamp(18px, 1.5vw, 26px) 0; }
+.datos h3 { grid-column: 1 / 8; font: 400 clamp(84px, 9.6vw, 170px)/1.08 var(--bloque); text-transform: uppercase; letter-spacing: -.01em; white-space: nowrap; color: var(--sol); }
+.datos p { grid-column: 8 / 13; max-width: 32ch; font-size: clamp(18px, 1.5vw, 24px); line-height: 1.35; }
+.datos strong { display: block; margin-bottom: 6px; font-weight: 500; font-size: 1.2em; line-height: 1.15; letter-spacing: -.02em; }
+.metodo__accion { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px; margin-top: clamp(32px, 3.4vw, 52px); }
+.metodo__accion .boton { background: var(--sol); color: var(--tinta); font-size: 18px; padding: 19px 30px 18px; }
+.metodo__accion .boton:hover { background: var(--hueso); }
+.planes__pago { display: block; margin-top: 12px; }
 
 /* ---------- TARIFAS ---------- */
 .tarifas__titulo { font: 400 clamp(84px, 16vw, 300px)/.8 var(--bloque); text-transform: uppercase; letter-spacing: -.015em; white-space: nowrap; margin-left: -.03em; }
@@ -327,7 +333,6 @@ button { font: inherit; color: inherit; }
   .portada__reel { grid-column: 8 / 13; }
   .contactos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .laminas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .pasos { grid-template-columns: 1fr 1fr; row-gap: 40px; }
 }
 
 /* ---------- MÓVIL ---------- */
@@ -356,8 +361,6 @@ button { font: inherit; color: inherit; }
   .documental .orbita { width: 130px; right: -30px; top: -40px; }
   .fases { grid-template-columns: 1fr 1fr 1fr; row-gap: 16px; }
   .resultados__cifras { grid-template-columns: 1fr 1fr; }
-  .metodo__trama { inset: 0 0 auto 0; height: 55%; opacity: .55; }
-  .pasos { grid-template-columns: 1fr; }
   .contacto { grid-template-columns: 1fr; }
   .contacto__vias { grid-column: 1; margin-top: 28px; min-width: 0; }
   .visor__caja { grid-template-columns: 1fr; }
@@ -373,9 +376,7 @@ button { font: inherit; color: inherit; }
 .barras__etiquetas span { position: absolute; top: 8px; white-space: nowrap; }
 .lamina__datos { display: flex; flex-direction: column; gap: 10px; }
 .lamina__texto, .lamina__vistas { display: block; }
-.metodo__trama { inset: 0 0 auto 36%; height: min(78%, 900px); -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent), linear-gradient(90deg, transparent, #000 30%); -webkit-mask-composite: source-in; mask-image: linear-gradient(180deg, #000 55%, transparent), linear-gradient(90deg, transparent, #000 30%); mask-composite: intersect; }
 @media (max-width: 720px) {
-  .metodo__trama { inset: 0 0 auto 0; height: 50%; opacity: .5; }
   .barras__etiquetas span { font-size: 9px; }
 }
 .barras__etiquetas i { font-style: normal; }
@@ -531,3 +532,8 @@ button { font: inherit; color: inherit; }
   .cuido { grid-row: 4; }
 }
 @media (max-width: 860px) { .conoceme .ficha { max-width: 560px; } }
+@media (max-width: 720px) {
+  .metodo__trama { left: 0; height: 230px; opacity: .35; }
+  .datos li { display: block; }
+  .datos p { margin-top: 12px; }
+}

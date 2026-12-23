@@ -244,6 +244,13 @@
   }
   const progreso = () => { const max = document.documentElement.scrollHeight - innerHeight; return max > 0 ? Math.min(1, scrollY / max) : 0; };
 
+  /* sobre «cómo trabajo» el menú lleva fondo liso: encima de la nube no se leía */
+  const cabeza = $(".cabeza"), metodo = $("#metodo");
+  const fondoMenu = () => { const r = metodo.getBoundingClientRect(); cabeza.classList.toggle("cabeza--lisa", r.top <= 0 && r.bottom >= cabeza.offsetHeight); };
+  addEventListener("scroll", fondoMenu, { passive: true });
+  addEventListener("resize", fondoMenu);
+  fondoMenu();
+
   if (quieto || !window.gsap) {
     addEventListener("scroll", () => timecode(progreso()), { passive: true });
     return;
