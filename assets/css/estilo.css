@@ -286,6 +286,8 @@ button { font: inherit; color: inherit; }
 .diez li::before { content: ""; flex: none; width: .75em; height: .38em; border: solid currentColor; border-width: 0 0 2px 2px; transform: translateY(-.22em) rotate(-48deg); }
 .datos p { text-wrap: pretty; margin-top: 14px; max-width: 38ch; font-size: clamp(16px, 1.25vw, 20px); line-height: 1.45; }
 .datos strong { display: block; margin-bottom: 6px; font-weight: 700; font-size: 1.15em; line-height: 1.2; letter-spacing: -.02em; }
+.datos .datos__plan { margin-top: 12px; font: 400 12px/1.4 var(--mono); letter-spacing: .04em; }
+.plan__lista strong { font-weight: 700; }
 .metodo__accion { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px; margin-top: clamp(40px, 4.4vw, 72px); color: #fff; }
 .metodo__accion .boton { background: #fff; color: var(--cobalto); font-size: 18px; padding: 19px 30px 18px; }
 .metodo__accion .boton:hover { background: var(--tinta); color: #fff; }
