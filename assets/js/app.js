@@ -133,32 +133,6 @@
     $("#ejemplo-motion").append(el);
   }
 
-  /* podrías ser tú: subida real de Hermetik, de diciembre de 2024 a febrero de 2025 */
-  (function subida(cont) {
-    const rs = porCuenta.hermetikproject.filter((r) => r.fecha < "2025-03");
-    const max = Math.max(...rs.map((r) => r.vistas));
-    const W = 1000, Hh = 400, paso = W / rs.length;
-    const y = (v) => Hh - (v / max) * Hh;
-    const mediana = (a) => { const b = [...a].sort((p, q) => p - q); return b[Math.floor(b.length / 2)]; };
-    let barras = "", puntos = [];
-    rs.forEach((r, i) => {
-      const h = Math.max(2, (r.vistas / max) * Hh);
-      barras += `<rect x="${(i * paso + paso * 0.2).toFixed(1)}" y="${(Hh - h).toFixed(1)}" width="${(paso * 0.6).toFixed(1)}" height="${h.toFixed(1)}"${r.vistas === max ? ' class="mejor"' : ""}/>`;
-      if (i >= 4) puntos.push(`${(i * paso + paso / 2).toFixed(1)},${y(mediana(rs.slice(i - 4, i + 1).map((x) => x.vistas))).toFixed(1)}`);
-    });
-    const ultMed = mediana(rs.slice(-5).map((x) => x.vistas));
-    const pct = (i) => (((i + 0.5) / rs.length) * 100).toFixed(2) + "%";
-    const imax = rs.findIndex((r) => r.vistas === max);
-    cont.innerHTML = `
-      <svg viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="none" role="img"
-        aria-label="Vistas de los ${rs.length} reels de Hermetik de diciembre de 2024 a febrero de 2025: los primeros rondan las 1.300 vistas y los de febrero pasan de 40.000.">
-        ${barras}<polyline class="tendencia" points="${puntos.join(" ")}"/></svg>
-      <span class="subida__etiqueta subida__etiqueta--ini" style="left:0;bottom:2%">${miles(rs[0].vistas)}</span>
-      <span class="subida__etiqueta subida__etiqueta--max" style="left:${pct(imax)};top:-6px">${miles(max)}</span>
-      <span class="subida__etiqueta subida__etiqueta--med" style="right:0;bottom:${((ultMed / max) * 100 + 9).toFixed(1)}%">mediana ${miles(ultMed)}</span>
-      <div class="subida__eje nota"><span>dic. 2024</span><span>feb. 2025</span></div>`;
-  })($("#subida"));
-
   /* reproducción: al pasar el ratón (escritorio) o al entrar en pantalla (móvil) */
   const miniaturas = $$(".contacto-foto, .lamina, .ejemplo__boton");
   if (!quieto) {
@@ -314,13 +288,6 @@
     $$(".circulo path").forEach((p) => {
       const l = p.getTotalLength();
       gsap.fromTo(p, { strokeDasharray: l, strokeDashoffset: l }, { strokeDashoffset: 0, duration: 1.1, ease: "power2.inOut", scrollTrigger: { trigger: p.closest(".contacto-foto"), start: "top 70%" } });
-    });
-
-    /* podrías ser tú: barras y tendencia al aparecer */
-    gsap.from("#subida rect", { scaleY: 0, transformOrigin: "50% 100%", duration: 0.8, ease: "power3.out", stagger: 0.03, scrollTrigger: { trigger: "#subida", start: "top 75%" } });
-    $$("#subida .tendencia").forEach((p) => {
-      const l = p.getTotalLength();
-      gsap.fromTo(p, { strokeDasharray: l, strokeDashoffset: l }, { strokeDashoffset: 0, duration: 1.6, delay: 0.5, ease: "power2.inOut", scrollTrigger: { trigger: "#subida", start: "top 75%" } });
     });
 
     /* el código de resultados crece barra a barra */
