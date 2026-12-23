@@ -277,10 +277,14 @@ button { font: inherit; color: inherit; }
 .metodo::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .3; mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 .metodo .titulo-poetico { color: #fff; font-size: clamp(46px, 7.1vw, 136px); }
-.datos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(24px, 4vw, 72px); margin-top: clamp(180px, 21vw, 400px); color: #fff; }
-.datos h3 { display: flex; align-items: baseline; gap: .22em; font: 400 clamp(40px, 4.6vw, 84px)/1 var(--poetica); white-space: nowrap; }
-.datos b { font: 400 clamp(130px, 15.5vw, 290px)/.98 var(--bloque); letter-spacing: -.02em; }
-.datos p { margin-top: 18px; max-width: 34ch; font-size: clamp(16px, 1.25vw, 20px); line-height: 1.4; }
+.datos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(24px, 4vw, 72px); row-gap: clamp(48px, 5vw, 84px); margin-top: clamp(180px, 20vw, 380px); color: #fff; }
+.datos h3 { display: flex; align-items: baseline; gap: .3em; font: 400 clamp(38px, 3.5vw, 64px)/1 var(--poetica); white-space: nowrap; }
+.datos b { font: 400 clamp(58px, 5.4vw, 100px)/1 var(--bloque); }
+.datos__criterio { grid-column: span 2; display: grid; grid-template-columns: subgrid; }
+.diez { columns: 2; column-gap: 24px; align-self: end; }
+.diez li { display: flex; align-items: baseline; gap: 10px; break-inside: avoid; padding: 5px 0; font: 500 clamp(17px, 1.35vw, 22px)/1.2 var(--texto); letter-spacing: -.02em; }
+.diez li::before { content: ""; flex: none; width: .75em; height: .38em; border: solid currentColor; border-width: 0 0 2px 2px; transform: translateY(-.22em) rotate(-48deg); }
+.datos p { text-wrap: pretty; margin-top: 14px; max-width: 38ch; font-size: clamp(16px, 1.25vw, 20px); line-height: 1.45; }
 .datos strong { display: block; margin-bottom: 6px; font-weight: 700; font-size: 1.15em; line-height: 1.2; letter-spacing: -.02em; }
 .metodo__accion { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px; margin-top: clamp(40px, 4.4vw, 72px); color: #fff; }
 .metodo__accion .boton { background: #fff; color: var(--cobalto); font-size: 18px; padding: 19px 30px 18px; }
@@ -537,5 +541,7 @@ button { font: inherit; color: inherit; }
 @media (max-width: 720px) {
   .metodo__trama { aspect-ratio: auto; height: 520px; background-position: 40% 0; }
   .datos { grid-template-columns: 1fr; row-gap: 44px; margin-top: 210px; }
+  .datos__criterio { grid-column: auto; display: block; }
+  .diez { margin-top: 18px; }
   .datos p { margin-top: 10px; }
 }
