@@ -181,7 +181,6 @@
   }));
 
   /* ---------- resultados: código de barras de vistas (Hermetik, reel a reel) ---------- */
-  const cuentas = Object.keys(D.cuentas);
   const rsB = porCuenta.hermetikproject;
   const totalB = rsB.reduce((s, r) => s + r.vistas, 0);
   const maximo = Math.max(...rsB.map((r) => r.vistas));
@@ -227,12 +226,7 @@
   const millones = (n) => { const m = n / 1e6; return `+${String(m).replace(".", ",")} ${m === 1 ? "millón" : "millones"}`; };
   $("#cifras").innerHTML =
     `<div class="cifra--global"><dt>de vistas en todo mi trabajo</dt><dd>${millones(D.global.vistas)}</dd></div>` +
-    `<div class="cifra--global"><dt>reels editados</dt><dd>+${D.global.reels}</dd></div>` +
-    cuentas.map((c) => {
-      const rs = porCuenta[c];
-      const n = rs.length === 1 ? "1 tráiler" : `${rs.length} reels`;
-      return `<div><dt>${D.cuentas[c].nombre} · ${n}</dt><dd>${miles(rs.reduce((s, r) => s + r.vistas, 0))}</dd></div>`;
-    }).join("");
+    `<div class="cifra--global"><dt>reels editados</dt><dd>+${D.global.reels}</dd></div>`;
 
 
   /* ---------- timecode de la página ---------- */
@@ -244,12 +238,53 @@
   }
   const progreso = () => { const max = document.documentElement.scrollHeight - innerHeight; return max > 0 ? Math.min(1, scrollY / max) : 0; };
 
-  /* sobre «cómo trabajo» el menú va en blanco con un velo azul: encima de las nubes no se leía */
-  const cabeza = $(".cabeza"), metodo = $("#metodo");
-  const fondoMenu = () => { const r = metodo.getBoundingClientRect(); cabeza.classList.toggle("cabeza--lisa", r.top <= 0 && r.bottom >= cabeza.offsetHeight); };
-  addEventListener("scroll", fondoMenu, { passive: true });
-  addEventListener("resize", fondoMenu);
-  fondoMenu();
+  /* la cabecera toma el color de la sección que tiene debajo, para que nada se lea a través de ella */
+  const cabeza = $(".cabeza");
+  const zonas = [[".portada, .trabajo__cabecera, .cliente--xtra2, .resultados, .tarifas", "papel"], [".cliente--hermetik, .creditos, .contacto", "tinta"], [".metodo", "cobalto"], [".conoceme", "bermellon"]]
+    .flatMap(([sel, color]) => $$(sel).map((el) => ({ el, color })));
+  const pintarCabeza = () => {
+    const y = cabeza.offsetHeight / 2;
+    const z = zonas.find(({ el }) => { const r = el.getBoundingClientRect(); return r.top <= y && r.bottom > y; });
+    if (z) cabeza.dataset.color = z.color;
+    cabeza.classList.toggle("cabeza--arriba", scrollY < 8);
+  };
+  addEventListener("scroll", pintarCabeza, { passive: true });
+  addEventListener("resize", pintarCabeza);
+  pintarCabeza();
+
+  /* menú a pantalla completa en móvil y tablet */
+  const botonMenu = $(".cabeza__menu"), estrecha = matchMedia("(max-width: 1100px)");
+  function menu(abierto) {
+    if (botonMenu.getAttribute("aria-expanded") === String(abierto)) return;
+    document.documentElement.classList.toggle("menu-abierto", abierto);
+    botonMenu.setAttribute("aria-expanded", String(abierto));
+    botonMenu.textContent = abierto ? "Cerrar" : "Menú";
+    $("main").inert = abierto;
+    if (abierto) lenis?.stop(); else lenis?.start();
+  }
+  botonMenu.addEventListener("click", () => menu(botonMenu.getAttribute("aria-expanded") !== "true"));
+  // en captura: el menú se cierra antes de que el enlace desplace la página
+  cabeza.addEventListener("click", (e) => { if (e.target.closest("a")) menu(false); }, true);
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && botonMenu.getAttribute("aria-expanded") === "true") { menu(false); botonMenu.focus(); } });
+  estrecha.addEventListener("change", () => menu(false));
+
+  /* en pantalla táctil, «Pedir presupuesto» abre WhatsApp sin pasar por contacto */
+  if (matchMedia("(pointer: coarse)").matches || innerWidth <= 720) {
+    $$("[data-presupuesto]").forEach((a) => { a.href = $(".contacto__boton").href; a.target = "_blank"; a.rel = "noopener"; });
+  }
+
+  /* estadísticas sin cookies (GoatCounter): se activan al escribir aquí el código de la cuenta */
+  const ESTADISTICAS = "";
+  if (ESTADISTICAS && location.hostname === "rrc-898.github.io") {
+    const g = document.createElement("script");
+    g.async = true; g.src = "https://gc.zgo.at/count.js";
+    g.dataset.goatcounter = `https://${ESTADISTICAS}.goatcounter.com/count`;
+    document.head.append(g);
+    addEventListener("click", (e) => {
+      const a = e.target.closest?.('a[href*="wa.me"]');
+      if (a) window.goatcounter?.count?.({ path: "whatsapp: " + a.textContent.trim(), title: "Pulsan WhatsApp", event: true });
+    });
+  }
 
   if (quieto || !window.gsap) {
     addEventListener("scroll", () => timecode(progreso()), { passive: true });

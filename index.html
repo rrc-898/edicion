@@ -16,7 +16,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/Runiga.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/estilo.css?v=202612240933">
+<link rel="stylesheet" href="assets/css/estilo.css?v=202612240943">
 </head>
 <body>
 
@@ -25,14 +25,15 @@
 <header class="cabeza">
   <a class="cabeza__marca" href="#inicio" aria-label="RRC, inicio">rrc<span>™</span></a>
   <span class="tc" aria-hidden="true"><span class="tc__rec"></span><span id="tc">00:00:00:00</span></span>
-  <nav class="cabeza__nav" aria-label="Secciones">
+  <nav class="cabeza__nav" id="menu" aria-label="Secciones">
     <a href="#trabajo">Trabajo</a>
     <a href="#resultados">Resultados</a>
-    <a href="#conoceme">Conóceme</a>
     <a href="#metodo">Cómo trabajo</a>
     <a href="#tarifas">Tarifas</a>
+    <a href="#conoceme">Conóceme</a>
   </nav>
-  <a class="cabeza__cta" href="#contacto">Pedir presupuesto</a>
+  <a class="cabeza__cta" href="#contacto" data-presupuesto>Pedir presupuesto</a>
+  <button class="cabeza__menu" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
 </header>
 
 
@@ -60,7 +61,7 @@
   </figure>
 
   <p class="portada__entrada">Edito reels para marcas, creadores y equipos: más de un millón y medio de vistas. Tú grabas con el móvil; yo hago el resto.</p>
-  <p class="portada__acciones"><a class="boton" href="#contacto">Pedir presupuesto</a><a class="enlace" href="#trabajo">Ver trabajos</a></p>
+  <p class="portada__acciones"><a class="boton" href="#contacto" data-presupuesto>Pedir presupuesto</a><a class="enlace" href="#trabajo">Ver trabajos</a></p>
 
   <div class="portada__codigo" aria-hidden="true">
     <svg class="codigo" id="codigo-portada" viewBox="0 0 160 40" preserveAspectRatio="none"></svg>
@@ -129,51 +130,7 @@
   <h2 class="titulo-poetico" id="t-resultados">cada barra, un reel</h2>
   <div class="barras" id="barras"></div>
   <dl class="resultados__cifras" id="cifras"></dl>
-  <p class="nota resultados__aclaracion">Las cifras globales suman todo mi trabajo, también lo que no está en esta página. Las de cada cuenta y el código de barras están medidos en Instagram el <span data-medido></span>.</p>
-</section>
-
-<!-- ======================================================= CRÉDITOS -->
-<section class="creditos pliego" id="creditos" aria-labelledby="t-creditos">
-  <p class="nota creditos__nota">Créditos</p>
-  <h2 class="titulo-poetico" id="t-creditos">con quién he trabajado</h2>
-  <ul class="creditos__lista">
-    <li><span class="creditos__que">Reels de producto y lookbook<i>2024 — 2025</i></span><span class="creditos__quien">Hermetik<em>marca de ropa</em></span></li>
-    <li><span class="creditos__que">Tráiler, stories y documental<i>2026 — 2027</i></span><span class="creditos__quien">Xtra2 UPV<em>equipo de aeronáutica</em></span></li>
-    <li><span class="creditos__que">Reels de sus primeros lanzamientos<i>2026</i></span><span class="creditos__quien">LOW KOST<em>grupo de música</em></span></li>
-    <li><span class="creditos__que">Edición semanal de reels<i>2026 — hoy</i></span><span class="creditos__quien">2 marcas personales<em>lifestyle</em></span></li>
-    <li><span class="creditos__que">Motion graphics por código<i>2026</i></span><span class="creditos__quien">punto8<em>canal propio</em></span></li>
-  </ul>
-</section>
-
-<!-- ======================================================= CONÓCEME -->
-<section class="conoceme" id="conoceme" aria-labelledby="t-conoceme">
-  <div class="conoceme__cabeza">
-    <p class="nota">Conóceme</p>
-    <h2 class="titulo-poetico" id="t-conoceme">quién monta tus reels</h2>
-    <dl class="ficha">
-      <div><dt>Nombre</dt><dd>Ricardo, firmo como RRC</dd></div>
-      <div><dt>Base</dt><dd>València</dd></div>
-      <div><dt>Estudios</dt><dd>Ingeniería Informática, UPV</dd></div>
-      <div><dt>Equipo</dt><dd>Xtra2 UPV, aviónica</dd></div>
-      <div><dt>Edición</dt><dd>DaVinci Resolve</dd></div>
-      <div><dt>Animación</dt><dd>Motor propio en JavaScript</dd></div>
-    </dl>
-  </div>
-  <div class="conoceme__texto">
-    <p>Soy Ricardo. Vivo en València, estudio Ingeniería Informática en la UPV y en el equipo Xtra2 me encargo de la aviónica del avión. Esa mezcla se nota en cómo edito: me interesa tanto que un reel se vea bien como entender por qué la gente se queda hasta el final.</p>
-    <p>He tenido la oportunidad de ganar mucha experiencia montando reels para una marca de ropa, un grupo de música, el equipo de aeronáutica de la universidad y dos marcas personales de lifestyle. También hago motion graphics por código: intros, rótulos y animaciones que no salen de una plantilla.</p>
-    <p>Antes de montar miro qué está funcionando en tu sector: el audio, el tipo de toma y el texto de los reels que más se están viendo.</p>
-  </div>
-  <div class="cuido">
-    <h3 class="cuido__titulo">Lo que cuido en cada reel</h3>
-    <ul class="cuido__lista">
-      <li><h4>El primer segundo</h4><p>Lo que se ve antes de que nadie decida quedarse: la prenda, la frase o el gesto que para el dedo.</p></li>
-      <li><h4>El ritmo</h4><p>Cada corte cae en la música o en la frase. Si una toma no aporta, sale.</p></li>
-      <li><h4>Los subtítulos</h4><p>Grandes, legibles sin sonido y fuera de las zonas que tapa la interfaz de Instagram.</p></li>
-      <li><h4>El color</h4><p>Un tono propio para cada cuenta, para que tus reels se reconozcan en el feed antes de leer el nombre.</p></li>
-      <li><h4>Los números</h4><p>Reviso las vistas y la retención de lo publicado y ajusto el mes siguiente con lo que ha funcionado.</p></li>
-    </ul>
-  </div>
+  <p class="nota resultados__aclaracion">Las cifras globales suman todo mi trabajo, también lo que no está en esta página. El código de barras está medido en Instagram el <span data-medido></span>.</p>
 </section>
 
 <!-- ======================================================= MÉTODO -->
@@ -258,6 +215,40 @@
   </div>
 </section>
 
+<!-- ======================================================= CRÉDITOS -->
+<section class="creditos pliego" id="creditos" aria-labelledby="t-creditos">
+  <p class="nota creditos__nota">Créditos</p>
+  <h2 class="titulo-poetico" id="t-creditos">con quién he trabajado</h2>
+  <ul class="creditos__lista">
+    <li><span class="creditos__que">Reels de producto y lookbook<i>2024 — 2025</i></span><span class="creditos__quien">Hermetik<em>marca de ropa</em></span></li>
+    <li><span class="creditos__que">Tráiler, stories y documental<i>2026 — 2027</i></span><span class="creditos__quien">Xtra2 UPV<em>equipo de aeronáutica</em></span></li>
+    <li><span class="creditos__que">Reels de sus primeros lanzamientos<i>2026</i></span><span class="creditos__quien">LOW KOST<em>grupo de música</em></span></li>
+    <li><span class="creditos__que">Edición semanal de reels<i>2026 — hoy</i></span><span class="creditos__quien">2 marcas personales<em>lifestyle</em></span></li>
+    <li><span class="creditos__que">Motion graphics por código<i>2026</i></span><span class="creditos__quien">punto8<em>canal propio</em></span></li>
+  </ul>
+</section>
+
+<!-- ======================================================= CONÓCEME -->
+<section class="conoceme" id="conoceme" aria-labelledby="t-conoceme">
+  <div class="conoceme__cabeza">
+    <p class="nota">Conóceme</p>
+    <h2 class="titulo-poetico" id="t-conoceme">quién monta tus reels</h2>
+    <dl class="ficha">
+      <div><dt>Nombre</dt><dd>Ricardo, firmo como RRC</dd></div>
+      <div><dt>Base</dt><dd>València</dd></div>
+      <div><dt>Estudios</dt><dd>Ingeniería Informática, UPV</dd></div>
+      <div><dt>Equipo</dt><dd>Xtra2 UPV, aviónica</dd></div>
+      <div><dt>Edición</dt><dd>DaVinci Resolve</dd></div>
+      <div><dt>Animación</dt><dd>Motor propio en JavaScript</dd></div>
+    </dl>
+  </div>
+  <div class="conoceme__texto">
+    <p>Soy Ricardo. Vivo en València, estudio Ingeniería Informática en la UPV y en el equipo Xtra2 me encargo de la aviónica del avión. Esa mezcla se nota en cómo edito: me interesa tanto que un reel se vea bien como entender por qué la gente se queda hasta el final.</p>
+    <p>He tenido la oportunidad de ganar mucha experiencia montando reels para una marca de ropa, un grupo de música, el equipo de aeronáutica de la universidad y dos marcas personales de lifestyle. También hago motion graphics por código: intros, rótulos y animaciones que no salen de una plantilla.</p>
+    <p>Antes de montar miro qué está funcionando en tu sector: el audio, el tipo de toma y el texto de los reels que más se están viendo.</p>
+  </div>
+</section>
+
 <!-- ======================================================= CONTACTO -->
 <section class="contacto" id="contacto" aria-labelledby="t-contacto">
   <div class="contacto__eco" aria-hidden="true"><span><span class="invertida">?</span>empezamos?</span><span><span class="invertida">?</span>empezamos?</span><span><span class="invertida">?</span>empezamos?</span></div>
@@ -295,7 +286,7 @@
 <script src="assets/vendor/gsap.min.js"></script>
 <script src="assets/vendor/ScrollTrigger.min.js"></script>
 <script src="assets/vendor/SplitText.min.js"></script>
-<script src="assets/js/datos.js?v=202612240933"></script>
-<script src="assets/js/app.js?v=202612240933"></script>
+<script src="assets/js/datos.js?v=202612240943"></script>
+<script src="assets/js/app.js?v=202612240943"></script>
 </body>
 </html>
