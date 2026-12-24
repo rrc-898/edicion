@@ -294,6 +294,7 @@ button { font: inherit; color: inherit; }
 .datos strong { display: block; margin-bottom: 6px; font-weight: 700; font-size: 1.15em; line-height: 1.2; letter-spacing: -.02em; }
 .datos .datos__plan { margin-top: 12px; font: 400 12px/1.4 var(--mono); letter-spacing: .04em; }
 .plan__lista strong { font-weight: 700; }
+.metodo__trato { margin-top: clamp(56px, 7vw, 120px); max-width: 25em; font: italic 400 clamp(29px, 3.3vw, 60px)/1.12 var(--poetica); color: #fff; text-wrap: balance; }
 .metodo__accion { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px; margin-top: clamp(40px, 4.4vw, 72px); color: #fff; }
 .metodo__accion .boton { background: #fff; color: var(--cobalto); font-size: 18px; padding: 19px 30px 18px; }
 .metodo__accion .boton:hover { background: var(--tinta); color: #fff; }
